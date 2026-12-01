@@ -1,15 +1,10 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 
 import 'package:ramajana05/core/extensions/localization_extension.dart';
 import 'package:ramajana05/core/theme/app_colors.dart';
 import 'package:ramajana05/core/theme/app_text_styles.dart';
 import 'package:ramajana05/core/utils/file_downloader.dart';
-import 'package:ramajana05/core/widgets/social_links_row.dart';
 import 'package:ramajana05/core/widgets/text/section_header.dart';
-import 'package:ramajana05/features/home/presentation/widgets/text/animated_role_text.dart';
-import 'package:ramajana05/features/home/presentation/widgets/text/tech_stack_text.dart';
 import 'package:ramajana05/l10n/app_localizations.dart';
 
 class StartHeaderText extends StatefulWidget {
@@ -24,109 +19,174 @@ class StartHeaderText extends StatefulWidget {
   State<StartHeaderText> createState() => _StartHeaderTextState();
 }
 
-class _StartHeaderTextState extends State<StartHeaderText> {
-  bool _showCreative = false;
+class _StartHeaderTextState extends State<StartHeaderText>
+    with TickerProviderStateMixin {
+  late final AnimationController _entranceController;
+  late final AnimationController _pulseController;
+
+  bool _isNameHovered = false;
+  bool _isNameFocused = false;
+
+  bool get _isNameActive => _isNameHovered || _isNameFocused;
+
+  static const _hoverDuration = Duration(milliseconds: 220);
 
   @override
   void initState() {
     super.initState();
-    _startCreativeAnimation();
+
+    _entranceController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1400),
+    );
+
+    _pulseController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1800),
+    );
   }
 
-  Future<void> _startCreativeAnimation() async {
-    while (mounted) {
-      await Future.delayed(const Duration(seconds: 3));
-      if (!mounted) return;
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
 
-      setState(() => _showCreative = true);
+    final reduceMotion = MediaQuery.of(context).disableAnimations;
 
-      await Future.delayed(
-        const Duration(milliseconds: 2400),
-      );
-      if (!mounted) return;
+    if (reduceMotion) {
+      _entranceController.value = 1;
+      _pulseController.stop();
+      _pulseController.value = 1;
+    } else {
+      _entranceController.forward();
 
-      setState(() => _showCreative = false);
-
-      await Future.delayed(
-        const Duration(milliseconds: 600),
-      );
+      if (!_pulseController.isAnimating) {
+        _pulseController.repeat(reverse: true);
+      }
     }
   }
 
   @override
+  void dispose() {
+    _entranceController.dispose();
+    _pulseController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+
     return LayoutBuilder(
       builder: (context, constraints) {
         final isMobile = constraints.maxWidth < 600;
 
+        final headlineSize =
+            (constraints.maxWidth * 0.135).clamp(44.0, 100.0).toDouble();
+
         return Padding(
           padding: EdgeInsets.symmetric(
-            horizontal: isMobile ? 20 : 40,
+            horizontal: isMobile ? 8 : 24,
           ),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              // ----------------------------------------
-              // INTRO
-              // ----------------------------------------
+              // ========================================
+              // ORIGINAL EYEBROW
+              // ========================================
 
-              SectionHeader(
-                number: '01',
-                title: context.l10n.helloIm.toUpperCase(),
-                accentColor: AppColors.pink,
+              _reveal(
+                start: 0.0,
+                end: 0.35,
+                child: const SectionHeader(
+                  number: '01',
+                  title: 'INTRODUCTION',
+                  accentColor: AppColors.pink,
+                ),
               ),
 
-              const SizedBox(height: 14),
+              SizedBox(height: isMobile ? 16 : 24),
 
-              // ----------------------------------------
-              // NAME
-              // ----------------------------------------
+              // ========================================
+              // HEADLINE
+              // ========================================
 
-              _buildName(context, context.l10n.mobile.toUpperCase()),
-              _buildName(context, context.l10n.developer.toUpperCase()),
-
-              const SizedBox(height: 20),
-
-              // ----------------------------------------
-              // ANIMATED ROLE
-              // ----------------------------------------
-
-              AnimatedRoleText(
-                showCreative: _showCreative,
+              _reveal(
+                start: 0.10,
+                end: 0.50,
+                child: _buildHeadlineLine(
+                  context,
+                  context.l10n.mobile.toUpperCase(),
+                  headlineSize,
+                ),
               ),
 
-              const SizedBox(height: 24),
+              _reveal(
+                start: 0.20,
+                end: 0.60,
+                child: _buildHeadlineLine(
+                  context,
+                  context.l10n.developer.toUpperCase(),
+                  headlineSize,
+                  showAccent: true,
+                ),
+              ),
 
-              const TechStackText(),
+              SizedBox(height: isMobile ? 20 : 28),
 
-              const SizedBox(height: 22),
+              // ========================================
+              // INTERACTIVE NAME
+              // ========================================
 
-              // ----------------------------------------
+              _reveal(
+                start: 0.30,
+                end: 0.70,
+                child: _buildInteractiveName(
+                  context,
+                  isMobile,
+                ),
+              ),
+
+              SizedBox(height: isMobile ? 20 : 28),
+
+              // ========================================
               // DESCRIPTION
-              // ----------------------------------------
+              // ========================================
 
-              Text(
-                context.l10n.heroSubDescription,
-                style: AppTextStyles.description(context),
+              _reveal(
+                start: 0.40,
+                end: 0.80,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    maxWidth: 480,
+                  ),
+                  child: Text(
+                    context.l10n.heroSubDescription,
+                    style: AppTextStyles.description(context).copyWith(
+                      fontSize: isMobile ? 15 : 17,
+                      fontWeight: FontWeight.w400,
+                      letterSpacing: 0,
+                      height: 1.6,
+                      color: colors.onSurface.withValues(
+                        alpha: 0.65,
+                      ),
+                    ),
+                  ),
+                ),
               ),
 
-              const SizedBox(height: 30),
+              SizedBox(height: isMobile ? 24 : 32),
 
-              // ----------------------------------------
-              // ACTION BUTTONS
-              // ----------------------------------------
+              // ========================================
+              // ACTIONS
+              // ========================================
 
-              _buildActionButtons(context),
-
-              const SizedBox(height: 28),
-
-              // ----------------------------------------
-              // SOCIAL LINKS
-              // ----------------------------------------
-
-              const SocialLinksRow(),
+              _reveal(
+                start: 0.50,
+                end: 1.0,
+                child: _buildActionButtons(context),
+              ),
             ],
           ),
         );
@@ -134,153 +194,312 @@ class _StartHeaderTextState extends State<StartHeaderText> {
     );
   }
 
-  // ============================================
-  // NAME
-  // ============================================
+  // ================================================
+  // STAGGERED ENTRANCE ANIMATION
+  // ================================================
 
-  Widget _buildName(BuildContext context, String name) {
+  Widget _reveal({
+    required double start,
+    required double end,
+    required Widget child,
+  }) {
+    final animation = _entranceController.drive(
+      CurveTween(
+        curve: Interval(
+          start,
+          end,
+          curve: Curves.easeOutCubic,
+        ),
+      ),
+    );
+
+    return FadeTransition(
+      opacity: animation,
+      child: SlideTransition(
+        position: animation.drive(
+          Tween<Offset>(
+            begin: const Offset(0, 0.15),
+            end: Offset.zero,
+          ),
+        ),
+        child: child,
+      ),
+    );
+  }
+
+  // ================================================
+  // HEADLINE
+  // ================================================
+
+  Widget _buildHeadlineLine(
+    BuildContext context,
+    String text,
+    double fontSize, {
+    bool showAccent = false,
+  }) {
+    final colors = Theme.of(context).colorScheme;
+
+    final style = AppTextStyles.name(context).copyWith(
+      fontSize: fontSize,
+      fontWeight: FontWeight.w700,
+      letterSpacing: -fontSize * 0.04,
+      height: 1.05,
+      color: colors.onSurface,
+    );
+
     return SizedBox(
       width: double.infinity,
       child: FittedBox(
         fit: BoxFit.scaleDown,
         alignment: Alignment.centerLeft,
-        child: Text(
-          name,
-          style: AppTextStyles.name(context),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.baseline,
+          textBaseline: TextBaseline.alphabetic,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              text,
+              style: style,
+            ),
+            if (showAccent)
+              FadeTransition(
+                opacity: _pulseController.drive(
+                  Tween<double>(
+                    begin: 0.65,
+                    end: 1.0,
+                  ),
+                ),
+                child: Text(
+                  '.',
+                  style: style.copyWith(
+                    color: AppColors.pink,
+                  ),
+                ),
+              ),
+          ],
         ),
       ),
     );
   }
 
-  // ============================================
+  // ================================================
+  // INTERACTIVE NAME
+  // ================================================
+
+  Widget _buildInteractiveName(
+    BuildContext context,
+    bool isMobile,
+  ) {
+    final colors = Theme.of(context).colorScheme;
+
+    final active = _isNameActive;
+
+    final nameColor = active ? AppColors.pink : colors.onSurface;
+
+    final reduceMotion = MediaQuery.of(context).disableAnimations;
+
+    final duration = reduceMotion ? Duration.zero : _hoverDuration;
+
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      onEnter: (_) {
+        setState(() => _isNameHovered = true);
+      },
+      onExit: (_) {
+        setState(() => _isNameHovered = false);
+      },
+      child: TextButton(
+        onPressed: widget.onAboutMePressed,
+        onFocusChange: (focused) {
+          setState(() => _isNameFocused = focused);
+        },
+        style: TextButton.styleFrom(
+          padding: const EdgeInsets.symmetric(
+            vertical: 6,
+          ),
+          alignment: Alignment.centerLeft,
+          foregroundColor: nameColor,
+          overlayColor: Colors.transparent,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(4),
+          ),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // NAME + ARROW
+
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Flexible(
+                  child: AnimatedDefaultTextStyle(
+                    duration: duration,
+                    curve: Curves.easeOutCubic,
+                    style: TextStyle(
+                      fontSize: isMobile ? 21 : 30,
+                      fontWeight: FontWeight.w500,
+                      letterSpacing: -0.5,
+                      color: nameColor,
+                    ),
+                    child: const Text(
+                      'Ramajana Skopljak',
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 14),
+                AnimatedContainer(
+                  duration: duration,
+                  curve: Curves.easeOutCubic,
+                  width: isMobile ? 32 : 38,
+                  height: isMobile ? 32 : 38,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: active
+                        ? AppColors.pink
+                        : AppColors.pink.withValues(
+                            alpha: 0.04,
+                          ),
+                  ),
+                  child: Center(
+                    child: AnimatedSlide(
+                      duration: duration,
+                      curve: Curves.easeOutCubic,
+                      offset: active ? const Offset(0.10, -0.10) : Offset.zero,
+                      child: Icon(
+                        Icons.arrow_outward_rounded,
+                        size: 19,
+                        color:
+                            active ? const Color(0xFF101010) : AppColors.pink,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+
+            const SizedBox(height: 8),
+
+            // ANIMATED UNDERLINE
+
+            AnimatedContainer(
+              duration: duration,
+              curve: Curves.easeOutCubic,
+              width: active ? (isMobile ? 140 : 220) : 32,
+              height: 1.5,
+              decoration: BoxDecoration(
+                color: AppColors.pink.withValues(
+                  alpha: active ? 1 : 0.6,
+                ),
+                borderRadius: BorderRadius.circular(2),
+              ),
+            ),
+
+            const SizedBox(height: 9),
+
+            // SUBTLE ABOUT ME LABEL
+
+            AnimatedDefaultTextStyle(
+              duration: duration,
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w400,
+                letterSpacing: 0.5,
+                color: active
+                    ? colors.onSurface
+                    : colors.onSurface.withValues(
+                        alpha: 0.55,
+                      ),
+              ),
+              child: const Text(
+                'Discover the person behind the code',
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // ================================================
   // ACTION BUTTONS
-  // ============================================
+  // ================================================
 
   Widget _buildActionButtons(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context)!;
 
     return Wrap(
-      spacing: 12,
+      spacing: 16,
       runSpacing: 12,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        // ----------------------------------------
-        // MORE ABOUT ME - PRIMARY CTA
-        // ----------------------------------------
+        // PRIMARY — PORTFOLIO
 
         FilledButton.icon(
-          onPressed: widget.onAboutMePressed,
+          onPressed: () {
+            FileDownloader.openAsset(
+              assetPath: 'assets/pdfs/software_portfolio.pdf',
+            );
+          },
           iconAlignment: IconAlignment.end,
           icon: const Icon(
             Icons.arrow_outward_rounded,
-            size: 19,
+            size: 18,
           ),
-          label: const Text(
-            'More About Me',
-            style: TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.w700,
-              letterSpacing: 0.5,
-            ),
-          ),
+          label: Text(l10n.viewPortfolio),
           style: FilledButton.styleFrom(
             backgroundColor: AppColors.pink,
-            foregroundColor: colors.onPrimary,
+            foregroundColor: const Color(0xFF101010),
+            minimumSize: const Size(0, 48),
             padding: const EdgeInsets.symmetric(
-              horizontal: 22,
-              vertical: 20,
+              horizontal: 24,
+              vertical: 14,
+            ),
+            textStyle: const TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+              letterSpacing: 0.1,
             ),
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: BorderRadius.circular(6),
             ),
           ),
         ),
 
-        // ----------------------------------------
-        // CV BUTTON
-        // ----------------------------------------
+        // SECONDARY — CV
 
-        OutlinedButton(
+        TextButton.icon(
           onPressed: () {
             FileDownloader.downloadAsset(
               assetPath: 'assets/pdfs/cv.pdf',
               fileName: 'Ramajana_Skopljak_CV.pdf',
             );
           },
-          style: _documentButtonStyle(colors),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(
-                Icons.description_outlined,
-                size: 19,
-              ),
-              const SizedBox(width: 8),
-              Text(AppLocalizations.of(context)!.downloadCV),
-              const SizedBox(width: 8),
-              const Icon(
-                Icons.download_rounded,
-                size: 15,
-              ),
-            ],
+          iconAlignment: IconAlignment.end,
+          icon: const Icon(
+            Icons.download_rounded,
+            size: 18,
           ),
-        ),
-
-        // ----------------------------------------
-        // PORTFOLIO BUTTON
-        // ----------------------------------------
-
-        OutlinedButton(
-          onPressed: () {
-            FileDownloader.openAsset(
-              assetPath: 'assets/pdfs/software_portfolio.pdf',
-            );
-          },
-          style: _documentButtonStyle(colors),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(
-                Icons.folder_open_outlined,
-                size: 19,
-              ),
-              const SizedBox(width: 8),
-              Text(AppLocalizations.of(context)!.viewPortfolio),
-              const SizedBox(width: 8),
-              const Icon(
-                Icons.arrow_outward_rounded,
-                size: 15,
-              ),
-            ],
+          label: Text(l10n.downloadCV),
+          style: TextButton.styleFrom(
+            foregroundColor: colors.onSurface,
+            minimumSize: const Size(0, 48),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: 14,
+            ),
+            textStyle: const TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w500,
+            ),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(6),
+            ),
           ),
         ),
       ],
-    );
-  }
-
-  // ============================================
-  // DOCUMENT BUTTON STYLE
-  // ============================================
-
-  ButtonStyle _documentButtonStyle(ColorScheme colors) {
-    return OutlinedButton.styleFrom(
-      foregroundColor: colors.onSurface,
-      side: BorderSide(
-        color: colors.outline.withValues(alpha: 0.45),
-        width: 1,
-      ),
-      padding: const EdgeInsets.symmetric(
-        horizontal: 18,
-        vertical: 20,
-      ),
-      textStyle: const TextStyle(
-        fontSize: 13,
-        fontWeight: FontWeight.w600,
-        letterSpacing: 0.3,
-      ),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-      ),
     );
   }
 }

@@ -287,7 +287,6 @@ class _TopBarState extends State<TopBar> with SingleTickerProviderStateMixin {
                 curve: Curves.easeInOutCubic,
                 width: 5,
                 height: 5,
-                
               ),
             ),
           ],
@@ -419,10 +418,10 @@ class _TopBarState extends State<TopBar> with SingleTickerProviderStateMixin {
                     onPressed: widget.onHomePressed,
                   ),
                   TopBarMobileButton(
-                   text: context.l10n.aboutMe,
-  icon: Icons.person_outline_rounded,
-  onPressed: widget.onAboutMePressed,
-),
+                    text: context.l10n.aboutMe,
+                    icon: Icons.person_outline_rounded,
+                    onPressed: widget.onAboutMePressed,
+                  ),
                   TopBarMobileButton(
                     text: context.l10n.projects,
                     icon: Icons.grid_view_rounded,

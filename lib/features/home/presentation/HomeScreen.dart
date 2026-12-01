@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import 'package:ramajana05/core/controller/home_scroll_controller.dart';
 import 'package:ramajana05/core/theme/app_colors.dart';
@@ -10,10 +11,8 @@ import 'package:ramajana05/core/widgets/responsive.dart/responsive_layout.dart';
 import 'package:ramajana05/data/dummyData.dart';
 
 import 'package:ramajana05/features/home/data/domain/current_project.dart';
-import 'package:ramajana05/features/home/presentation/sections/featured_work_and_technologies_section.dart';
 import 'package:ramajana05/features/home/presentation/sections/featured_work_section.dart';
 import 'package:ramajana05/features/home/presentation/sections/github_currently_section.dart';
-import 'package:ramajana05/features/home/presentation/sections/home_expertise_section.dart';
 import 'package:ramajana05/features/home/presentation/sections/start_section.dart';
 import 'package:ramajana05/features/home/presentation/sections/home_cta_section.dart';
 
@@ -33,11 +32,10 @@ class Homescreen extends StatefulWidget {
 
 class _HomescreenState extends State<Homescreen> {
   static const _purple = Color(0xFFAD8BF5);
-  static const _green = Color(0xFF55CBA3);
   static const _orange = Color(0xFFE5AD66);
 
   final List<GlobalKey> _sectionKeys = List.generate(
-    5,
+    4,
     (_) => GlobalKey(),
   );
 
@@ -45,6 +43,10 @@ class _HomescreenState extends State<Homescreen> {
   bool _isNavigating = false;
 
   ScrollController get _scrollController => HomeScrollController.controller;
+
+  // ================================================
+  // SECTION NAVIGATION
+  // ================================================
 
   List<SectionNavigationItem> get _sections => [
         SectionNavigationItem(
@@ -67,14 +69,8 @@ class _HomescreenState extends State<Homescreen> {
         ),
         SectionNavigationItem(
           number: '04',
-          label: 'Expertise',
-          key: _sectionKeys[3],
-          color: _green,
-        ),
-        SectionNavigationItem(
-          number: '05',
           label: 'About',
-          key: _sectionKeys[4],
+          key: _sectionKeys[3],
           color: _orange,
         ),
       ];
@@ -84,6 +80,10 @@ class _HomescreenState extends State<Homescreen> {
     super.initState();
     _scrollController.addListener(_updateActiveSection);
   }
+
+  // ================================================
+  // ACTIVE SECTION
+  // ================================================
 
   void _updateActiveSection() {
     if (!mounted || _isNavigating) return;
@@ -96,6 +96,7 @@ class _HomescreenState extends State<Homescreen> {
 
     for (int i = 0; i < _sectionKeys.length; i++) {
       final sectionContext = _sectionKeys[i].currentContext;
+
       if (sectionContext == null) continue;
 
       final renderObject = sectionContext.findRenderObject();
@@ -122,10 +123,15 @@ class _HomescreenState extends State<Homescreen> {
     }
   }
 
+  // ================================================
+  // SCROLL NAVIGATION
+  // ================================================
+
   Future<void> _scrollToSection(int index) async {
     if (index < 0 || index >= _sectionKeys.length) return;
 
     final targetContext = _sectionKeys[index].currentContext;
+
     if (targetContext == null) return;
 
     setState(() {
@@ -148,11 +154,65 @@ class _HomescreenState extends State<Homescreen> {
     }
   }
 
-  @override
-  void dispose() {
-    _scrollController.removeListener(_updateActiveSection);
-    super.dispose();
+  // ================================================
+  // SOCIAL LINKS
+  // ================================================
+
+  Future<void> _openExternalLink(String url) async {
+    final uri = Uri.parse(url);
+
+    try {
+      final opened = await launchUrl(
+        uri,
+        mode: LaunchMode.externalApplication,
+      );
+
+      if (!opened && mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Could not open link.'),
+          ),
+        );
+      }
+    } catch (_) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Could not open link.'),
+        ),
+      );
+    }
   }
+
+  void _openGitHub() {
+    _openExternalLink(
+      'https://github.com/DEIN_USERNAME',
+    );
+  }
+
+  void _openLinkedIn() {
+    _openExternalLink(
+      'https://www.linkedin.com/in/DEIN_USERNAME/',
+    );
+  }
+
+  // ================================================
+  // START SECTION
+  // ================================================
+
+  Widget _buildStartSection() {
+    return StartSection(
+      onAboutMePressed: widget.onAboutMePressed,
+      onGitHubPressed: _openGitHub,
+      onLinkedInPressed: _openLinkedIn,
+      onScrollDown: () => _scrollToSection(1),
+    );
+  }
+
+  // ================================================
+  // HELPERS
+  // ================================================
 
   Widget _section(int index, Widget child) {
     return KeyedSubtree(
@@ -176,6 +236,16 @@ class _HomescreenState extends State<Homescreen> {
       value.length == 8 ? parsed : (parsed | 0xFF000000),
     );
   }
+
+  @override
+  void dispose() {
+    _scrollController.removeListener(_updateActiveSection);
+    super.dispose();
+  }
+
+  // ================================================
+  // BUILD
+  // ================================================
 
   @override
   Widget build(BuildContext context) {
@@ -207,56 +277,31 @@ class _HomescreenState extends State<Homescreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    // 01 — START
+                    // 01 — INTRODUCTION
+
+                    // 01 — INTRODUCTION
+
                     _section(
                       0,
                       ResponsiveLayout(
-                        mobile: StartSection(
-                          onAboutMePressed: () {
-                            final aboutContext = _sectionKeys[4].currentContext;
-
-                            if (aboutContext == null) return;
-
-                            Scrollable.ensureVisible(
-                              aboutContext,
-                              duration: const Duration(milliseconds: 650),
-                              curve: Curves.easeInOutCubic,
-                              alignment: 0.05,
-                            );
-                          },
-                        ),
+                        mobile: _buildStartSection(),
                         desktop: SizedBox(
                           width: double.infinity,
-                          height: (screenHeight * 0.72).clamp(560.0, 680.0),
-                          child: StartSection(
-                            onAboutMePressed: () {
-                              final aboutContext =
-                                  _sectionKeys[4].currentContext;
-
-                              if (aboutContext == null) return;
-
-                              Scrollable.ensureVisible(
-                                aboutContext,
-                                duration: const Duration(milliseconds: 650),
-                                curve: Curves.easeInOutCubic,
-                                alignment: 0.05,
-                              );
-                            },
-                          ),
+                          height: constraints.maxHeight,
+                          child: _buildStartSection(),
                         ),
                         largeDesktop: SizedBox(
                           width: double.infinity,
-                          height: screenHeight,
-                          child: StartSection(
-                            onAboutMePressed: widget.onAboutMePressed,
-                          ),
+                          height: constraints.maxHeight,
+                          child: _buildStartSection(),
                         ),
                       ),
                     ),
 
                     const NeonSectionDivider(),
 
-                    // 02 — Featured Work
+                    // 02 — FEATURED WORK
+
                     _section(
                       1,
                       const FeaturedWorkSection(),
@@ -264,7 +309,8 @@ class _HomescreenState extends State<Homescreen> {
 
                     const NeonSectionDivider(),
 
-                    // 03 — Currently Building
+                    // 03 — CURRENTLY BUILDING
+
                     _section(
                       2,
                       GitHubCurrentlySection(
@@ -278,7 +324,9 @@ class _HomescreenState extends State<Homescreen> {
                             description: securityProject.shortDescription,
                             icon: Icons.hub_outlined,
                             accent: _projectColor(
-                                securityProject.hexcolor, AppColors.pink),
+                              securityProject.hexcolor,
+                              AppColors.pink,
+                            ),
                             repositoryUrl:
                                 (securityProject.githubUrl ?? '').trim().isEmpty
                                     ? null
@@ -307,12 +355,15 @@ class _HomescreenState extends State<Homescreen> {
 
                     const NeonSectionDivider(),
 
+                    // 04 — ABOUT / CTA
+
                     _section(
                       3,
                       const HomeCTASection(),
                     ),
 
                     const NeonSectionDivider(),
+
                     const Footer(),
                   ],
                 ),
