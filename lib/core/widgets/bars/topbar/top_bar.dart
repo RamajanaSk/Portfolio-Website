@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
 import 'package:ramajana05/core/controller/home_scroll_controller.dart';
-import 'package:ramajana05/core/widgets/bars/topbar/animated_brand_logo.dart';
-import 'package:ramajana05/core/widgets/bars/topbar/top_bar_background.dart';
-import 'package:ramajana05/core/widgets/bars/topbar/top_bar_desktop_navigation.dart';
-import 'package:ramajana05/core/widgets/bars/topbar/top_bar_menu_button.dart';
-import 'package:ramajana05/core/widgets/bars/topbar/top_bar_mobile_menu.dart';
+import 'package:ramajana05/core/widgets/bars/topbar/components/animated_brand_logo.dart';
+import 'package:ramajana05/core/widgets/bars/topbar/components/top_bar_background.dart';
+import 'package:ramajana05/core/widgets/bars/topbar/desktop/top_bar_desktop_navigation.dart';
+import 'package:ramajana05/core/widgets/bars/topbar/mobile/top_bar_menu_button.dart';
+import 'package:ramajana05/core/widgets/bars/topbar/mobile/top_bar_mobile_menu.dart';
 
 class TopBar extends StatefulWidget implements PreferredSizeWidget {
   final String title;

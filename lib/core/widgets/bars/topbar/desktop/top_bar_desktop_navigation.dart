@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:ramajana05/core/extensions/localization_extension.dart';
-import 'package:ramajana05/core/widgets/bars/topbar/top_bar_button.dart';
+import 'package:ramajana05/core/widgets/bars/topbar/desktop/top_bar_button.dart';
 import 'package:ramajana05/core/widgets/language_switcher/language_pop_menu.dart';
 
 class TopBarDesktopNavigation extends StatelessWidget {

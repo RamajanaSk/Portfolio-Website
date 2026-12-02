@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:ramajana05/core/extensions/localization_extension.dart';
 import 'package:ramajana05/core/theme/app_colors.dart';
-import 'package:ramajana05/core/widgets/bars/topbar/top_bar_mobile_button.dart';
+import 'package:ramajana05/core/widgets/bars/topbar/mobile/top_bar_mobile_button.dart';
 import 'package:ramajana05/core/widgets/language_switcher/language_pop_menu.dart';
 import 'package:ramajana05/core/widgets/social_links_row.dart';
 
