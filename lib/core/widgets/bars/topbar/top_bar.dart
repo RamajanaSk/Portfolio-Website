@@ -1,13 +1,11 @@
-import 'dart:async';
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
-import 'package:ramajana05/core/extensions/localization_extension.dart';
-import 'package:ramajana05/core/theme/app_colors.dart';
-import 'package:ramajana05/core/theme/app_text_styles.dart';
-import 'package:ramajana05/core/widgets/bars/topbar/top_bar_button.dart';
-import 'package:ramajana05/core/widgets/bars/topbar/top_bar_mobile_button.dart';
-import 'package:ramajana05/core/widgets/language_switcher/language_pop_menu.dart';
+
+import 'package:ramajana05/core/controller/home_scroll_controller.dart';
+import 'package:ramajana05/core/widgets/bars/topbar/animated_brand_logo.dart';
+import 'package:ramajana05/core/widgets/bars/topbar/top_bar_background.dart';
+import 'package:ramajana05/core/widgets/bars/topbar/top_bar_desktop_navigation.dart';
+import 'package:ramajana05/core/widgets/bars/topbar/top_bar_menu_button.dart';
+import 'package:ramajana05/core/widgets/bars/topbar/top_bar_mobile_menu.dart';
 
 class TopBar extends StatefulWidget implements PreferredSizeWidget {
   final String title;
@@ -49,40 +47,91 @@ class TopBar extends StatefulWidget implements PreferredSizeWidget {
 }
 
 class _TopBarState extends State<TopBar> with SingleTickerProviderStateMixin {
-  late final AnimationController _introController;
+  // ================================================
+  // CONFIGURATION
+  // ================================================
 
+  static const double _height = 72;
+  static const double _mobileBreakpoint = 700;
+  static const double _scrollThreshold = 70;
+
+  static const double _mobilePadding = 20;
+  static const double _desktopPadding = 40;
+
+  static const _introDuration = Duration(
+    milliseconds: 750,
+  );
+
+  // ================================================
+  // STATE
+  // ================================================
+
+  late final AnimationController _introController;
   late final Animation<Offset> _slideAnimation;
   late final Animation<double> _fadeAnimation;
 
   bool _isScrolled = false;
 
-  Timer? _colorTimer;
+  ScrollController get _scrollController =>
+      widget.scrollController ?? HomeScrollController.controller;
 
-  int _colorIndex = 0;
-
-  static const List<Color> _nameColors = [
-    Color(0xFFFF2D95), // Pink
-    Color(0xFF8A2BE2), // Purple
-    Color(0xFF00CFFF), // Blue
-  ];
+  // ================================================
+  // LIFECYCLE
+  // ================================================
 
   @override
   void initState() {
     super.initState();
 
+    _initializeAnimations();
+
+    _scrollController.addListener(_onScroll);
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+
+      _onScroll();
+      _introController.forward();
+    });
+  }
+
+  @override
+  void didUpdateWidget(covariant TopBar oldWidget) {
+    super.didUpdateWidget(oldWidget);
+
+    final oldController =
+        oldWidget.scrollController ?? HomeScrollController.controller;
+
+    final newController = _scrollController;
+
+    if (oldController != newController) {
+      oldController.removeListener(_onScroll);
+      newController.addListener(_onScroll);
+    }
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+
+      _onScroll();
+    });
+  }
+
+  @override
+  void dispose() {
+    _scrollController.removeListener(_onScroll);
+    _introController.dispose();
+
+    super.dispose();
+  }
+
+  // ================================================
+  // ANIMATIONS
+  // ================================================
+
+  void _initializeAnimations() {
     _introController = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 750),
-    );
-    _colorTimer = Timer.periodic(
-      const Duration(seconds: 5),
-      (_) {
-        if (!mounted) return;
-
-        setState(() {
-          _colorIndex = (_colorIndex + 1) % _nameColors.length;
-        });
-      },
+      duration: _introDuration,
     );
 
     _slideAnimation = Tween<Offset>(
@@ -103,528 +152,94 @@ class _TopBarState extends State<TopBar> with SingleTickerProviderStateMixin {
         curve: Curves.easeOut,
       ),
     );
-
-    widget.scrollController?.addListener(_onScroll);
-
-    Future.delayed(
-      const Duration(milliseconds: 100),
-      () {
-        if (mounted) {
-          _introController.forward();
-        }
-      },
-    );
   }
 
+  // ================================================
+  // SCROLL DETECTION
+  // ================================================
+
   void _onScroll() {
-    final controller = widget.scrollController;
+    if (!mounted) return;
 
-    if (controller == null || !controller.hasClients) {
-      return;
-    }
+    final controller = _scrollController;
 
-    final shouldBeScrolled = controller.offset > 70;
+    final shouldCollapse = controller.hasClients &&
+        controller.positions.any(
+          (position) => position.pixels > _scrollThreshold,
+        );
 
-    if (shouldBeScrolled == _isScrolled) {
-      return;
-    }
+    if (_isScrolled == shouldCollapse) return;
 
     setState(() {
-      _isScrolled = shouldBeScrolled;
+      _isScrolled = shouldCollapse;
     });
   }
 
-  @override
-  void didUpdateWidget(covariant TopBar oldWidget) {
-    super.didUpdateWidget(oldWidget);
+  // ================================================
+  // MOBILE MENU
+  // ================================================
 
-    if (oldWidget.scrollController != widget.scrollController) {
-      oldWidget.scrollController?.removeListener(_onScroll);
-      widget.scrollController?.addListener(_onScroll);
-    }
+  void _openMobileMenu() {
+    TopBarMobileMenu.show(
+      context,
+      onHomePressed: widget.onHomePressed,
+      onAboutMePressed: widget.onAboutMePressed,
+      onProjectPressed: widget.onProjectPressed,
+      onContactPressed: widget.onContactPressed,
+    );
   }
 
-  @override
-  void dispose() {
-    widget.scrollController?.removeListener(_onScroll);
-    _introController.dispose();
+  // ================================================
+  // BRAND LOGO
+  // ================================================
 
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final width = MediaQuery.of(context).size.width;
-    final isMobile = width < 700;
-
-    final spacing = (width * 0.005).clamp(2.0, 8.0);
-    final sectionSpacing = (width * 0.012).clamp(8.0, 20.0);
-
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-
-    return ClipRect(
-      child: BackdropFilter(
-        filter: ImageFilter.blur(
-          sigmaX: _isScrolled ? 14 : 0,
-          sigmaY: _isScrolled ? 14 : 0,
-        ),
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 250),
-          decoration: BoxDecoration(
-            color: theme.scaffoldBackgroundColor.withValues(
-              alpha: _isScrolled ? .92 : 1,
-            ),
-            border: Border(
-              bottom: BorderSide(
-                color: _isScrolled
-                    ? colorScheme.onSurface.withValues(alpha: .08)
-                    : Colors.transparent,
-                width: 1,
-              ),
-            ),
-          ),
-          child: SafeArea(
-            bottom: false,
-            child: SizedBox(
-              height: 72,
-              child: Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: isMobile ? 20 : 40,
-                ),
-                child: Row(
-                  children: [
-                    GestureDetector(
-                      onTap: widget.onHomePressed,
-                      behavior: HitTestBehavior.opaque,
-                      child: SlideTransition(
-                        position: _slideAnimation,
-                        child: FadeTransition(
-                          opacity: _fadeAnimation,
-                          child: _buildName(context),
-                        ),
-                      ),
-                    ),
-                    const Spacer(),
-                    if (!isMobile) ..._buildDesktopActions(context),
-                    if (isMobile) _buildMobileMenuButton(context),
-                  ],
-                ),
-              ),
-            ),
-          ),
+  Widget _buildBrandLogo() {
+    return SlideTransition(
+      position: _slideAnimation,
+      child: FadeTransition(
+        opacity: _fadeAnimation,
+        child: AnimatedBrandLogo(
+          isCollapsed: _isScrolled,
+          onTap: widget.onHomePressed,
         ),
       ),
     );
   }
 
-  Widget _buildName(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-
-    final baseStyle = AppTextStyles.topBarTextButton(context).copyWith(
-      fontWeight: FontWeight.w700,
-      letterSpacing: 1.2,
-      height: 1,
-    );
-
-    final currentColor = _nameColors[_colorIndex];
-
-    return MouseRegion(
-      cursor: SystemMouseCursors.click,
-      child: SizedBox(
-        height: 44,
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            AnimatedDefaultTextStyle(
-              duration: const Duration(milliseconds: 900),
-              curve: Curves.easeInOutCubic,
-              style: baseStyle.copyWith(
-                color: colorScheme.onSurface,
-              ),
-              child: const Text(
-                'RAMAJANA',
-                maxLines: 1,
-                softWrap: false,
-              ),
-            ),
-            ClipRect(
-              child: AnimatedAlign(
-                duration: const Duration(milliseconds: 350),
-                curve: Curves.easeOutCubic,
-                alignment: Alignment.centerLeft,
-                widthFactor: _isScrolled ? 0 : 1,
-                child: AnimatedOpacity(
-                  duration: const Duration(milliseconds: 200),
-                  opacity: _isScrolled ? 0 : 1,
-                  child: Padding(
-                    padding: const EdgeInsets.only(left: 7),
-                    child: AnimatedDefaultTextStyle(
-                      duration: const Duration(milliseconds: 900),
-                      curve: Curves.easeInOutCubic,
-                      style: baseStyle.copyWith(
-                        color: currentColor,
-                      ),
-                      child: const Text(
-                        'SKOPLJAK',
-                        maxLines: 1,
-                        softWrap: false,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-            AnimatedPadding(
-              duration: const Duration(milliseconds: 350),
-              curve: Curves.easeOutCubic,
-              padding: EdgeInsets.only(
-                left: _isScrolled ? 5 : 7,
-              ),
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 900),
-                curve: Curves.easeInOutCubic,
-                width: 5,
-                height: 5,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  List<Widget> _buildDesktopActions(BuildContext context) {
-    return [
-      TopBarButton(
-        text: context.l10n.home,
-        onPressed: widget.onHomePressed,
-      ),
-      const SizedBox(width: 3),
-      TopBarButton(
-        text: context.l10n.projects,
-        onPressed: widget.onProjectPressed,
-      ),
-      const SizedBox(width: 3),
-      TopBarButton(
-        text: context.l10n.contact,
-        onPressed: widget.onContactPressed,
-      ),
-      const SizedBox(width: 10),
-      Container(
-        width: 1,
-        height: 22,
-        color: Theme.of(context).colorScheme.onSurface.withValues(alpha: .10),
-      ),
-      const SizedBox(width: 10),
-      const LanguagePopupMenu(),
-    ];
-  }
-
-  Widget _buildMobileMenuButton(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: () => _showMenu(context),
-        borderRadius: BorderRadius.circular(10),
-        child: Container(
-          width: 44,
-          height: 44,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(10),
-            border: Border.all(
-              color: colorScheme.onSurface.withValues(
-                alpha: .10,
-              ),
-            ),
-          ),
-          child: Icon(
-            Icons.menu_rounded,
-            size: 23,
-            color: colorScheme.onSurface,
-          ),
-        ),
-      ),
-    );
-  }
-
-  void _showMenu(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: Colors.transparent,
-      barrierColor: Colors.black.withValues(alpha: .55),
-      isScrollControlled: true,
-      builder: (sheetContext) {
-        return Container(
-          decoration: BoxDecoration(
-            color: theme.scaffoldBackgroundColor,
-            borderRadius: const BorderRadius.vertical(
-              top: Radius.circular(24),
-            ),
-            border: Border(
-              top: BorderSide(
-                color: colorScheme.onSurface.withValues(
-                  alpha: .08,
-                ),
-              ),
-            ),
-          ),
-          child: SafeArea(
-            top: false,
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(
-                24,
-                12,
-                24,
-                28,
-              ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Center(
-                    child: Container(
-                      width: 42,
-                      height: 4,
-                      decoration: BoxDecoration(
-                        color: colorScheme.onSurface.withValues(
-                          alpha: .18,
-                        ),
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 28),
-                  Text(
-                    'NAVIGATION',
-                    style: TextStyle(
-                      color: colorScheme.primary,
-                      fontSize: 11,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 2,
-                    ),
-                  ),
-                  const SizedBox(height: 18),
-                  TopBarMobileButton(
-                    text: context.l10n.home,
-                    icon: Icons.home_outlined,
-                    onPressed: widget.onHomePressed,
-                  ),
-                  TopBarMobileButton(
-                    text: context.l10n.aboutMe,
-                    icon: Icons.person_outline_rounded,
-                    onPressed: widget.onAboutMePressed,
-                  ),
-                  TopBarMobileButton(
-                    text: context.l10n.projects,
-                    icon: Icons.grid_view_rounded,
-                    onPressed: widget.onProjectPressed,
-                  ),
-                  TopBarMobileButton(
-                    text: context.l10n.contact,
-                    icon: Icons.mail_outline_rounded,
-                    onPressed: widget.onContactPressed,
-                  ),
-                  const SizedBox(height: 22),
-                  Divider(
-                    color: colorScheme.onSurface.withValues(
-                      alpha: .08,
-                    ),
-                    height: 1,
-                  ),
-                  const SizedBox(height: 22),
-                  Row(
-                    children: [
-                      Text(
-                        'LANGUAGE',
-                        style: TextStyle(
-                          color: colorScheme.onSurface.withValues(
-                            alpha: .45,
-                          ),
-                          fontSize: 11,
-                          fontWeight: FontWeight.w600,
-                          letterSpacing: 1.6,
-                        ),
-                      ),
-                      const Spacer(),
-                      const LanguagePopupMenu(),
-                    ],
-                  ),
-                  const SizedBox(height: 22),
-                  Divider(
-                    color: colorScheme.onSurface.withValues(alpha: .08),
-                    height: 1,
-                  ),
-                  const SizedBox(height: 22),
-                  Row(
-                    children: [
-                      Container(
-                        width: 6,
-                        height: 6,
-                        decoration: const BoxDecoration(
-                          color: AppColors.pink,
-                          shape: BoxShape.circle,
-                        ),
-                      ),
-                      const SizedBox(width: 10),
-                      Text(
-                        context.l10n.availableForOpportunities,
-                        style: TextStyle(
-                          color: colorScheme.onSurface.withValues(alpha: .55),
-                          fontSize: 10,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 1.3,
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    'Stuttgart, Germany',
-                    style: TextStyle(
-                      color: colorScheme.onSurface.withValues(alpha: .35),
-                      fontSize: 12,
-                    ),
-                  ),
-                  const SizedBox(height: 20),
-                  Row(
-                    children: [
-                      _MobileSocialLink(
-                        label: 'GITHUB',
-                        onTap: () {
-                          // TODO: open GitHub
-                        },
-                      ),
-                      const SizedBox(width: 24),
-                      _MobileSocialLink(
-                        label: 'LINKEDIN',
-                        onTap: () {
-                          // TODO: open LinkedIn
-                        },
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          ),
-        );
-      },
-    );
-  }
-}
-
-class _MobileSocialLink extends StatefulWidget {
-  final String label;
-  final VoidCallback onTap;
-  final IconData? icon;
-
-  const _MobileSocialLink({
-    required this.label,
-    required this.onTap,
-    this.icon,
-  });
-
-  @override
-  State<_MobileSocialLink> createState() => _MobileSocialLinkState();
-}
-
-class _MobileSocialLinkState extends State<_MobileSocialLink> {
-  bool _isHovered = false;
+  // ================================================
+  // BUILD
+  // ================================================
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
+    final width = MediaQuery.sizeOf(context).width;
+    final isMobile = width < _mobileBreakpoint;
 
-    return MouseRegion(
-      cursor: SystemMouseCursors.click,
-      onEnter: (_) {
-        setState(() => _isHovered = true);
-      },
-      onExit: (_) {
-        setState(() => _isHovered = false);
-      },
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 180),
-        curve: Curves.easeOutCubic,
-        decoration: BoxDecoration(
-          color: _isHovered
-              ? colorScheme.primary.withValues(alpha: .06)
-              : colorScheme.onSurface.withValues(alpha: .025),
-          borderRadius: BorderRadius.circular(9),
-          border: Border.all(
-            color: _isHovered
-                ? colorScheme.primary.withValues(alpha: .28)
-                : colorScheme.onSurface.withValues(alpha: .08),
-          ),
-        ),
-        child: Material(
-          color: Colors.transparent,
-          child: InkWell(
-            onTap: widget.onTap,
-            borderRadius: BorderRadius.circular(9),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 13,
-                vertical: 10,
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (widget.icon != null) ...[
-                    AnimatedContainer(
-                      duration: const Duration(milliseconds: 180),
-                      width: 26,
-                      height: 26,
-                      decoration: BoxDecoration(
-                        color: colorScheme.primary.withValues(
-                          alpha: _isHovered ? .12 : .07,
-                        ),
-                        borderRadius: BorderRadius.circular(6),
-                      ),
-                      alignment: Alignment.center,
-                      child: Icon(
-                        widget.icon,
-                        size: 14,
-                        color: colorScheme.primary,
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                  ],
-                  AnimatedDefaultTextStyle(
-                    duration: const Duration(milliseconds: 180),
-                    style: TextStyle(
-                      color: _isHovered
-                          ? colorScheme.onSurface
-                          : colorScheme.onSurface.withValues(alpha: .60),
-                      fontSize: 10,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 1.2,
-                    ),
-                    child: Text(widget.label),
+    return TopBarBackground(
+      isScrolled: _isScrolled,
+      child: SafeArea(
+        bottom: false,
+        child: SizedBox(
+          height: _height,
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: isMobile ? _mobilePadding : _desktopPadding,
+            ),
+            child: Row(
+              children: [
+                _buildBrandLogo(),
+                const Spacer(),
+                if (isMobile)
+                  TopBarMenuButton(
+                    onPressed: _openMobileMenu,
+                  )
+                else
+                  TopBarDesktopNavigation(
+                    onHomePressed: widget.onHomePressed,
+                    onProjectPressed: widget.onProjectPressed,
+                    onContactPressed: widget.onContactPressed,
                   ),
-                  const SizedBox(width: 9),
-                  AnimatedSlide(
-                    duration: const Duration(milliseconds: 180),
-                    curve: Curves.easeOutCubic,
-                    offset: _isHovered ? const Offset(.12, -.12) : Offset.zero,
-                    child: Icon(
-                      Icons.north_east_rounded,
-                      size: 14,
-                      color: _isHovered
-                          ? colorScheme.primary
-                          : colorScheme.onSurface.withValues(alpha: .30),
-                    ),
-                  ),
-                ],
-              ),
+              ],
             ),
           ),
         ),

@@ -9,6 +9,8 @@ import 'package:ramajana05/core/widgets/text/section_header.dart';
 
 import 'package:ramajana05/data/dummyData.dart';
 import 'package:ramajana05/data/models/project.dart';
+import 'package:ramajana05/features/home/presentation/widgets/featured_work/featured_work_footer.dart';
+import 'package:ramajana05/features/home/presentation/widgets/featured_work/project_key_features.dart';
 
 class FeaturedWorkSection extends StatelessWidget {
   const FeaturedWorkSection({super.key});
@@ -49,10 +51,28 @@ class FeaturedWorkSection extends StatelessWidget {
                     title: context.l10n.featuredProjects.toUpperCase(),
                     accentColor: _accent,
                   ),
+
                   const SizedBox(height: 28),
+
                   _TravelerShowcase(
                     project: project,
                     onTap: () => context.go('/projects/traveler-remake'),
+                  ),
+
+                  // Key Features
+                  const SizedBox(height: 32),
+
+                  ProjectKeyFeatures(
+                    features: project.keyFeatures,
+                    accentColor: _accent,
+                    maxFeatures: 3,
+                  ),
+
+                  // Footer
+                  const SizedBox(height: 16),
+
+                  FeaturedWorkFooter(
+                    onViewAllPressed: () => context.go('/projects'),
                   ),
                 ],
               ),

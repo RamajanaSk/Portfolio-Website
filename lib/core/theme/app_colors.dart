@@ -55,6 +55,12 @@ class AppColors {
 
   static const vibrantPink = Color(0xFFFF2D95);
 
+  // Social Links
+  static const linkedIn = const Color(0xFF0A66C2);
+  static const gitHub = Color(0xFFA855F7);
+  static const twitch = Color(0x806857FC);
+  static const soundCloud = Color(0x80F65165);
+
   //Color(0xFFFF2D95),
   //Color(0xFF8A2BE2),
   //Color(0xFF00CFFF),

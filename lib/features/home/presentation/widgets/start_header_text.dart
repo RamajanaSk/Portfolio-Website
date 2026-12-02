@@ -5,6 +5,7 @@ import 'package:ramajana05/core/theme/app_colors.dart';
 import 'package:ramajana05/core/theme/app_text_styles.dart';
 import 'package:ramajana05/core/utils/file_downloader.dart';
 import 'package:ramajana05/core/widgets/text/section_header.dart';
+import 'package:ramajana05/features/home/presentation/widgets/text/glitch_rolling_text.dart';
 import 'package:ramajana05/l10n/app_localizations.dart';
 
 class StartHeaderText extends StatefulWidget {
@@ -115,10 +116,24 @@ class _StartHeaderTextState extends State<StartHeaderText>
               _reveal(
                 start: 0.10,
                 end: 0.50,
-                child: _buildHeadlineLine(
-                  context,
-                  context.l10n.mobile.toUpperCase(),
-                  headlineSize,
+                child: GlitchRollingText(
+                  words: [
+                    context.l10n.mobile.toUpperCase(),
+                    'CREATIVE',
+                    'FULLSTACK',
+                    'CURIOUS',
+                    'VERSATILE',
+                  ],
+                  height: headlineSize * 1.15,
+                  displayDuration: const Duration(milliseconds: 2500),
+                  transitionDuration: const Duration(milliseconds: 600),
+                  accentColor: const Color(0xFFC12676),
+                  secondaryColor: const Color(0xFF39D9DF),
+                  textBuilder: (word) => _buildHeadlineLine(
+                    context,
+                    word,
+                    headlineSize,
+                  ),
                 ),
               ),
 

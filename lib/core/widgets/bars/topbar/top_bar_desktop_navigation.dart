@@ -1,0 +1,53 @@
+import 'package:flutter/material.dart';
+
+import 'package:ramajana05/core/extensions/localization_extension.dart';
+import 'package:ramajana05/core/widgets/bars/topbar/top_bar_button.dart';
+import 'package:ramajana05/core/widgets/language_switcher/language_pop_menu.dart';
+
+class TopBarDesktopNavigation extends StatelessWidget {
+  final VoidCallback? onHomePressed;
+  final VoidCallback? onProjectPressed;
+  final VoidCallback? onContactPressed;
+
+  const TopBarDesktopNavigation({
+    super.key,
+    this.onHomePressed,
+    this.onProjectPressed,
+    this.onContactPressed,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        TopBarButton(
+          text: context.l10n.home,
+          onPressed: onHomePressed,
+        ),
+        const SizedBox(width: 3),
+        TopBarButton(
+          text: context.l10n.projects,
+          onPressed: onProjectPressed,
+        ),
+        const SizedBox(width: 3),
+        TopBarButton(
+          text: context.l10n.contact,
+          onPressed: onContactPressed,
+        ),
+        const SizedBox(width: 10),
+        Container(
+          width: 1,
+          height: 22,
+          color: colorScheme.onSurface.withValues(
+            alpha: .10,
+          ),
+        ),
+        const SizedBox(width: 10),
+        const LanguagePopupMenu(),
+      ],
+    );
+  }
+}
