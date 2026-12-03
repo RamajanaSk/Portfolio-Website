@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:ramajana05/core/extensions/hexcolor.dart';
 
-import 'package:ramajana05/core/widgets/bars/footer.dart';
+import 'package:ramajana05/core/widgets/bars/footer/footer.dart';
 
 import 'package:ramajana05/core/widgets/divider/normal_section_divider.dart';
 

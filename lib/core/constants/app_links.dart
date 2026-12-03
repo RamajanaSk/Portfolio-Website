@@ -5,5 +5,5 @@ abstract final class AppLinks {
 
   static const String linkedin = 'https://www.linkedin.com/in/DEIN_USERNAME/';
 
-  static const String cv = 'assets/documents/cv.pdf';
+  static const String mailto = 'mailto:$email';
 }

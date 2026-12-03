@@ -4,7 +4,7 @@ import 'package:ramajana05/core/extensions/localization_extension.dart';
 import 'package:ramajana05/core/widgets/divider/neon_section_divider.dart';
 import 'package:ramajana05/core/widgets/divider/normal_section_divider.dart';
 
-import 'package:ramajana05/core/widgets/bars/footer.dart';
+import 'package:ramajana05/core/widgets/bars/footer/footer.dart';
 import 'package:ramajana05/core/widgets/text/full_width_text.dart';
 
 import 'package:ramajana05/features/about/presentation/sections/about_me_section.dart';

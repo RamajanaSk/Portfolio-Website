@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:ramajana05/core/widgets/bars/footer.dart';
+import 'package:ramajana05/core/widgets/bars/footer/footer.dart';
 import 'package:ramajana05/core/widgets/divider/neon_section_divider.dart';
 import 'package:ramajana05/features/contact/sections/contact_section.dart';
 import 'package:ramajana05/features/contact/service/contact_email_service.dart';

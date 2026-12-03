@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 
 import 'package:ramajana05/core/widgets/background/responsive_dot_grid_background.dart';
 import 'package:ramajana05/core/widgets/responsive.dart/responsive_layout.dart';
-import 'package:ramajana05/features/home/presentation/widgets/start_header_picture.dart';
-import 'package:ramajana05/features/home/presentation/widgets/start_header_text.dart';
+import 'package:ramajana05/features/home/presentation/sections/start/start_header_picture.dart';
+import 'package:ramajana05/features/home/presentation/sections/start/start_header_text.dart';
 import 'package:ramajana05/features/home/presentation/widgets/hero_info_bar.dart';
 
 class StartSection extends StatelessWidget {

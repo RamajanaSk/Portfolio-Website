@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import 'package:ramajana05/core/config/app_links.dart';
+import 'package:ramajana05/core/constants/app_links.dart';
 
 abstract final class ExternalLinkService {
   static Future<void> open(
@@ -53,7 +53,7 @@ abstract final class ExternalLinkService {
   static Future<void> downloadCv(
     BuildContext context,
   ) {
-    final uri = Uri.base.resolve(AppLinks.cv);
+    final uri = Uri.base.resolve(AppLinks.github);
 
     return open(
       context,

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:ramajana05/core/config/app_build_info.dart';
-import 'package:ramajana05/core/config/app_links.dart';
+import 'package:ramajana05/core/constants/app_links.dart';
 import 'package:ramajana05/core/services/external_link_service.dart';
 import 'package:ramajana05/core/widgets/bars/footer/footer.dart';
 import 'package:ramajana05/features/home/controllers/home_section_controller.dart';
