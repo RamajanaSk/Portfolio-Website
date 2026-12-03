@@ -38,7 +38,7 @@ class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(
-      title: 'RamajanaSK Portfolio',
+      title: 'Ramajana Skopljak',
       debugShowCheckedModeBanner: false,
       theme: getLightTheme(),
       darkTheme: getDarkTheme(),

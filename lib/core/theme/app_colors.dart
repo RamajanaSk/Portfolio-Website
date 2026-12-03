@@ -3,20 +3,6 @@ import 'package:flutter/material.dart';
 class AppColors {
   AppColors._();
 
-  bool get isDark =>
-      Theme.of(this as BuildContext).brightness == Brightness.dark;
-
-  Color get pinkGlow =>
-      isDark ? const Color(0xFFFF2D95) : const Color(0xFFFF7AB8);
-
-  Color get blueGlow =>
-      isDark ? const Color(0xFF00CFFF) : const Color(0xFF5EDCFF);
-
-  Color get purpleGlow =>
-      isDark ? const Color(0xFF6A00FF) : const Color(0xFFB388FF);
-
-  Color get backgroundPure => isDark ? const Color(0xFF020203) : Colors.white;
-
   static const pink = Color(0xFFFF2D95);
   static const blue = Color(0xFF31D6FF);
   static const softBlue = Color(0xFF6B9EFF);
@@ -51,7 +37,7 @@ class AppColors {
   static const logoPurple50 = Color(0x806857FC);
   static const logoRed50 = Color(0x80F65165);
 
-  static var primary = const Color(0x806857FC);
+  static const primary = Color(0xFF6857FC);
 
   static const vibrantPink = Color(0xFFFF2D95);
 

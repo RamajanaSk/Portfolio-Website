@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
-import 'package:ramajana05/core/controller/home_scroll_controller.dart';
 import 'package:ramajana05/core/widgets/bars/topbar/components/animated_brand_logo.dart';
 import 'package:ramajana05/core/widgets/bars/topbar/components/top_bar_background.dart';
 import 'package:ramajana05/core/widgets/bars/topbar/desktop/top_bar_desktop_navigation.dart';
 import 'package:ramajana05/core/widgets/bars/topbar/mobile/top_bar_menu_button.dart';
 import 'package:ramajana05/core/widgets/bars/topbar/mobile/top_bar_mobile_menu.dart';
+import 'package:ramajana05/core/widgets/bars/topbar/models/top_bar_page.dart';
 
 class TopBar extends StatefulWidget implements PreferredSizeWidget {
   final String title;
@@ -21,8 +21,9 @@ class TopBar extends StatefulWidget implements PreferredSizeWidget {
 
   final bool isDropdownVisible;
   final bool isEnglish;
+  final bool isScrolled;
 
-  final ScrollController? scrollController;
+  final TopBarPage? activePage;
 
   const TopBar({
     super.key,
@@ -36,7 +37,8 @@ class TopBar extends StatefulWidget implements PreferredSizeWidget {
     this.onEnglishPressed,
     required this.isDropdownVisible,
     required this.isEnglish,
-    this.scrollController,
+    this.isScrolled = false,
+    this.activePage,
   });
 
   @override
@@ -53,7 +55,6 @@ class _TopBarState extends State<TopBar> with SingleTickerProviderStateMixin {
 
   static const double _height = 72;
   static const double _mobileBreakpoint = 700;
-  static const double _scrollThreshold = 70;
 
   static const double _mobilePadding = 20;
   static const double _desktopPadding = 40;
@@ -70,11 +71,6 @@ class _TopBarState extends State<TopBar> with SingleTickerProviderStateMixin {
   late final Animation<Offset> _slideAnimation;
   late final Animation<double> _fadeAnimation;
 
-  bool _isScrolled = false;
-
-  ScrollController get _scrollController =>
-      widget.scrollController ?? HomeScrollController.controller;
-
   // ================================================
   // LIFECYCLE
   // ================================================
@@ -85,42 +81,16 @@ class _TopBarState extends State<TopBar> with SingleTickerProviderStateMixin {
 
     _initializeAnimations();
 
-    _scrollController.addListener(_onScroll);
-
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
 
-      _onScroll();
       _introController.forward();
     });
   }
 
   @override
-  void didUpdateWidget(covariant TopBar oldWidget) {
-    super.didUpdateWidget(oldWidget);
-
-    final oldController =
-        oldWidget.scrollController ?? HomeScrollController.controller;
-
-    final newController = _scrollController;
-
-    if (oldController != newController) {
-      oldController.removeListener(_onScroll);
-      newController.addListener(_onScroll);
-    }
-
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-
-      _onScroll();
-    });
-  }
-
-  @override
   void dispose() {
-    _scrollController.removeListener(_onScroll);
     _introController.dispose();
-
     super.dispose();
   }
 
@@ -155,27 +125,6 @@ class _TopBarState extends State<TopBar> with SingleTickerProviderStateMixin {
   }
 
   // ================================================
-  // SCROLL DETECTION
-  // ================================================
-
-  void _onScroll() {
-    if (!mounted) return;
-
-    final controller = _scrollController;
-
-    final shouldCollapse = controller.hasClients &&
-        controller.positions.any(
-          (position) => position.pixels > _scrollThreshold,
-        );
-
-    if (_isScrolled == shouldCollapse) return;
-
-    setState(() {
-      _isScrolled = shouldCollapse;
-    });
-  }
-
-  // ================================================
   // MOBILE MENU
   // ================================================
 
@@ -199,7 +148,7 @@ class _TopBarState extends State<TopBar> with SingleTickerProviderStateMixin {
       child: FadeTransition(
         opacity: _fadeAnimation,
         child: AnimatedBrandLogo(
-          isCollapsed: _isScrolled,
+          isCollapsed: widget.isScrolled,
           onTap: widget.onHomePressed,
         ),
       ),
@@ -216,7 +165,7 @@ class _TopBarState extends State<TopBar> with SingleTickerProviderStateMixin {
     final isMobile = width < _mobileBreakpoint;
 
     return TopBarBackground(
-      isScrolled: _isScrolled,
+      isScrolled: widget.isScrolled,
       child: SafeArea(
         bottom: false,
         child: SizedBox(
@@ -235,6 +184,7 @@ class _TopBarState extends State<TopBar> with SingleTickerProviderStateMixin {
                   )
                 else
                   TopBarDesktopNavigation(
+                    activePage: widget.activePage,
                     onHomePressed: widget.onHomePressed,
                     onProjectPressed: widget.onProjectPressed,
                     onContactPressed: widget.onContactPressed,

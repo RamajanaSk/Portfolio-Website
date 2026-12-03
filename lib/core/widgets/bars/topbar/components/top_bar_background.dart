@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 
 class TopBarBackground extends StatelessWidget {
@@ -20,33 +18,23 @@ class TopBarBackground extends StatelessWidget {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
 
-    return ClipRect(
-      child: BackdropFilter(
-        filter: ImageFilter.blur(
-          sigmaX: isScrolled ? 14 : 0,
-          sigmaY: isScrolled ? 14 : 0,
+    return AnimatedContainer(
+      duration: _duration,
+      curve: _curve,
+      decoration: BoxDecoration(
+        color: theme.scaffoldBackgroundColor.withValues(
+          alpha: isScrolled ? .98 : 1,
         ),
-        child: AnimatedContainer(
-          duration: _duration,
-          curve: _curve,
-          decoration: BoxDecoration(
-            color: theme.scaffoldBackgroundColor.withValues(
-              alpha: isScrolled ? .92 : 1,
-            ),
-            border: Border(
-              bottom: BorderSide(
-                color: isScrolled
-                    ? colorScheme.onSurface.withValues(
-                        alpha: .08,
-                      )
-                    : Colors.transparent,
-                width: 1,
-              ),
-            ),
+        border: Border(
+          bottom: BorderSide(
+            color: isScrolled
+                ? colorScheme.onSurface.withValues(alpha: .08)
+                : Colors.transparent,
+            width: 1,
           ),
-          child: child,
         ),
       ),
+      child: child,
     );
   }
 }
