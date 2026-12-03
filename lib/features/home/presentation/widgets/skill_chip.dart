@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ramajana05/core/theme/app_text_styles.dart';
 
 class SkillChip extends StatefulWidget {
   final String label;
@@ -31,10 +32,8 @@ class _SkillChipState extends State<SkillChip> {
         ),
         child: Text(
           widget.label,
-          style: TextStyle(
+          style: AppTextStyles.labelLarge(context).copyWith(
             color: color,
-            fontWeight: FontWeight.w600,
-            letterSpacing: 0.5,
           ),
         ),
       ),

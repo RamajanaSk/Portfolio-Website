@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:ramajana05/core/theme/app_text_styles.dart';
 
 class SkillsOverviewSection extends StatelessWidget {
   const SkillsOverviewSection({super.key});
@@ -21,11 +22,8 @@ class SkillsOverviewSection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            "SKILLS & EXPERTISE",
-            style: TextStyle(
-              fontSize: isMobile ? 34 : 48,
-              fontWeight: FontWeight.w900,
-              letterSpacing: 2,
+            'SKILLS & EXPERTISE',
+            style: AppTextStyles.displayMedium(context).copyWith(
               color: textColor,
             ),
           ),
@@ -45,7 +43,7 @@ class SkillsOverviewSection extends StatelessWidget {
             ),
           ),
           SizedBox(height: isMobile ? 40 : 60),
-          Wrap(
+          const Wrap(
             spacing: 28,
             runSpacing: 28,
             children: [
@@ -208,12 +206,7 @@ class _SkillCardState extends State<_SkillCard> {
             const SizedBox(height: 22),
             Text(
               widget.title,
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.w800,
-                letterSpacing: 1.2,
-                color: Theme.of(context).colorScheme.onSurface,
-              ),
+              style: AppTextStyles.titleLarge(context),
             ),
             const SizedBox(height: 22),
             ...widget.items.map(
@@ -240,10 +233,8 @@ class _SkillCardState extends State<_SkillCard> {
                     Expanded(
                       child: Text(
                         item,
-                        style: TextStyle(
-                          fontSize: 16,
-                          height: 1.5,
-                          color: Colors.white.withOpacity(0.82),
+                        style: AppTextStyles.bodyMedium(context).copyWith(
+                          color: Colors.white.withValues(alpha: 0.82),
                         ),
                       ),
                     ),

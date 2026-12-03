@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ramajana05/core/theme/app_text_styles.dart';
 import 'package:ramajana05/features/about/data/sources/education_data.dart';
 import 'package:ramajana05/features/about/presentation/componets/timeline_item.dart';
 
@@ -15,10 +16,8 @@ class EducationSection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            "EDUCATION",
-            style: TextStyle(
-              fontSize: 28,
-              fontWeight: FontWeight.w700,
+            'EDUCATION',
+            style: AppTextStyles.headlineMedium(context).copyWith(
               color: textColor,
             ),
           ),

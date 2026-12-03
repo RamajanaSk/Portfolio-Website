@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ramajana05/core/theme/app_text_styles.dart';
 import 'package:ramajana05/features/home/data/domain/current_project.dart';
 import 'package:ramajana05/features/home/presentation/widgets/activity_status_view.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -54,10 +55,8 @@ class ProjectActivity extends StatelessWidget {
           total == null
               ? 'Activity unavailable'
               : 'Last 84 days · $total commits',
-          style: TextStyle(
+          style: AppTextStyles.bodySmall(context).copyWith(
             color: foreground.withValues(alpha: 0.45),
-            fontSize: 10,
-            height: 1.6,
           ),
         ),
       ],
@@ -71,10 +70,8 @@ class ProjectActivity extends StatelessWidget {
         if (project.latestCommits.isEmpty)
           Text(
             'No commits loaded',
-            style: TextStyle(
+            style: AppTextStyles.bodySmall(context).copyWith(
               color: foreground.withValues(alpha: 0.4),
-              fontSize: 11,
-              height: 1.6,
             ),
           ),
         for (final commit in project.latestCommits.take(3))
@@ -200,9 +197,8 @@ class _CommitTile extends StatelessWidget {
                   const SizedBox(height: 3),
                   Text(
                     '${commit.shortSha} · $dateText',
-                    style: TextStyle(
+                    style: AppTextStyles.bodySmall(context).copyWith(
                       color: foreground.withValues(alpha: 0.4),
-                      fontSize: 9,
                     ),
                   ),
                 ],

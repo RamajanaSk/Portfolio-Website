@@ -7,13 +7,8 @@ class HomeScrollController {
 
   static void scrollToTop() {
     if (!controller.hasClients) {
-      debugPrint('HomeScrollController: no clients attached');
       return;
     }
-
-    debugPrint(
-      'HomeScrollController: scrolling from ${controller.offset} to 0',
-    );
 
     controller.animateTo(
       0,

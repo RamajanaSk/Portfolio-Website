@@ -84,9 +84,8 @@ class TechStackSection extends StatelessWidget {
                 children: [
                   Text(
                     categories[index].title,
-                    style: AppTextStyles.description(context).copyWith(
+                    style: AppTextStyles.bodySmall(context).copyWith(
                       color: foreground.withValues(alpha: 0.65),
-                      fontWeight: FontWeight.w600,
                     ),
                   ),
                   const SizedBox(height: 10),
@@ -169,10 +168,8 @@ class _TechLogoTile extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 textAlign: TextAlign.center,
-                style: TextStyle(
+                style: AppTextStyles.bodySmall(context).copyWith(
                   color: foreground.withValues(alpha: 0.75),
-                  fontSize: 10,
-                  fontWeight: FontWeight.w500,
                 ),
               ),
             ],

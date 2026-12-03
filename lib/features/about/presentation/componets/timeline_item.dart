@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ramajana05/core/theme/app_text_styles.dart';
 
 class TimelineItem extends StatelessWidget {
   final String date;
@@ -27,9 +28,8 @@ class TimelineItem extends StatelessWidget {
             width: 140,
             child: Text(
               date,
-              style: TextStyle(
-                fontSize: 12,
-                color: textColor.withOpacity(0.6),
+              style: AppTextStyles.bodySmall(context).copyWith(
+                color: textColor.withValues(alpha: 0.6),
               ),
             ),
           ),
@@ -40,26 +40,22 @@ class TimelineItem extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
+                  style: AppTextStyles.titleMedium(context).copyWith(
                     color: textColor,
                   ),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   subtitle,
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: textColor.withOpacity(0.7),
+                  style: AppTextStyles.bodySmall(context).copyWith(
+                    color: textColor.withValues(alpha: 0.7),
                   ),
                 ),
                 const SizedBox(height: 6),
                 Text(
                   description,
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: textColor.withOpacity(0.8),
+                  style: AppTextStyles.bodySmall(context).copyWith(
+                    color: textColor.withValues(alpha: 0.8),
                   ),
                 ),
               ],

@@ -8,7 +8,7 @@ class TechStackText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = AppTextStyles.techStackHeader(context);
+    final style = AppTextStyles.labelSmall(context);
 
     return FittedBox(
       fit: BoxFit.scaleDown,

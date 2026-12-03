@@ -118,9 +118,7 @@ class AboutMeSmallSection extends StatelessWidget {
 
         Text(
           context.l10n.aboutMeDescription,
-          style: AppTextStyles.underSectionText(context).copyWith(
-            height: 1.7,
-          ),
+          style: AppTextStyles.bodyLarge(context),
         ),
 
         const SizedBox(height: 30),

@@ -1,23 +1,20 @@
 import 'package:flutter/material.dart';
 
 import 'package:ramajana05/core/extensions/localization_extension.dart';
+import 'package:ramajana05/core/navigation/navigation_item.dart';
 import 'package:ramajana05/core/theme/app_colors.dart';
+import 'package:ramajana05/core/theme/app_spacing.dart';
+import 'package:ramajana05/core/theme/app_text_styles.dart';
 import 'package:ramajana05/core/widgets/bars/topbar/mobile/top_bar_mobile_button.dart';
 import 'package:ramajana05/core/widgets/language_switcher/language_pop_menu.dart';
 import 'package:ramajana05/core/widgets/social_links_row.dart';
 
 class TopBarMobileMenu extends StatelessWidget {
-  final VoidCallback? onHomePressed;
-  final VoidCallback? onAboutMePressed;
-  final VoidCallback? onProjectPressed;
-  final VoidCallback? onContactPressed;
+  final ValueChanged<NavigationItem>? onNavigate;
 
   const TopBarMobileMenu({
     super.key,
-    this.onHomePressed,
-    this.onAboutMePressed,
-    this.onProjectPressed,
-    this.onContactPressed,
+    this.onNavigate,
   });
 
   // ================================================
@@ -26,10 +23,7 @@ class TopBarMobileMenu extends StatelessWidget {
 
   static Future<void> show(
     BuildContext context, {
-    VoidCallback? onHomePressed,
-    VoidCallback? onAboutMePressed,
-    VoidCallback? onProjectPressed,
-    VoidCallback? onContactPressed,
+    ValueChanged<NavigationItem>? onNavigate,
   }) async {
     await showModalBottomSheet<void>(
       context: context,
@@ -38,10 +32,7 @@ class TopBarMobileMenu extends StatelessWidget {
       isScrollControlled: true,
       builder: (sheetContext) {
         return TopBarMobileMenu(
-          onHomePressed: onHomePressed,
-          onAboutMePressed: onAboutMePressed,
-          onProjectPressed: onProjectPressed,
-          onContactPressed: onContactPressed,
+          onNavigate: onNavigate,
         );
       },
     );
@@ -76,7 +67,9 @@ class TopBarMobileMenu extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
 
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 22),
+      padding: const EdgeInsets.symmetric(
+        vertical: AppSpacing.lg,
+      ),
       child: Divider(
         color: colorScheme.onSurface.withValues(
           alpha: .08,
@@ -92,41 +85,25 @@ class TopBarMobileMenu extends StatelessWidget {
 
   Widget _buildNavigation(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final items = NavigationItem.mobileItems;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'NAVIGATION',
-          style: TextStyle(
+          context.l10n.navigation.toUpperCase(),
+          style: AppTextStyles.labelSmall(context).copyWith(
             color: colorScheme.primary,
-            fontSize: 11,
-            fontWeight: FontWeight.w700,
-            letterSpacing: 2,
           ),
         ),
-        const SizedBox(height: 18),
-        TopBarMobileButton(
-          text: context.l10n.home.toUpperCase(),
-          icon: Icons.home_outlined,
-          onPressed: onHomePressed,
-        ),
-        TopBarMobileButton(
-          text: context.l10n.aboutMe.toUpperCase(),
-          icon: Icons.person_outline_rounded,
-          onPressed: onAboutMePressed,
-        ),
-        TopBarMobileButton(
-          text: context.l10n.projects.toUpperCase(),
-          icon: Icons.grid_view_rounded,
-          onPressed: onProjectPressed,
-        ),
-        TopBarMobileButton(
-          text: context.l10n.contact.toUpperCase(),
-          icon: Icons.mail_outline_rounded,
-          onPressed: onContactPressed,
-        ),
+        AppSpacing.vMD,
+        for (final item in items)
+          TopBarMobileButton(
+            text: item.label(context).toUpperCase(),
+            icon: item.icon,
+            onPressed: onNavigate == null ? null : () => onNavigate?.call(item),
+          ),
       ],
     );
   }
@@ -136,20 +113,11 @@ class TopBarMobileMenu extends StatelessWidget {
   // ================================================
 
   Widget _buildLanguageSection(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-
     return Row(
       children: [
         Text(
           'LANGUAGE',
-          style: TextStyle(
-            color: colorScheme.onSurface.withValues(
-              alpha: .45,
-            ),
-            fontSize: 11,
-            fontWeight: FontWeight.w600,
-            letterSpacing: 1.6,
-          ),
+          style: AppTextStyles.labelSmall(context),
         ),
         const Spacer(),
         const LanguagePopupMenu(),
@@ -162,8 +130,6 @@ class TopBarMobileMenu extends StatelessWidget {
   // ================================================
 
   Widget _buildAvailability(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
@@ -178,38 +144,22 @@ class TopBarMobileMenu extends StatelessWidget {
                 shape: BoxShape.circle,
               ),
             ),
-            const SizedBox(width: 10),
+            AppSpacing.hSM,
             Flexible(
               child: Text(
                 context.l10n.availableForOpportunities,
-                style: TextStyle(
-                  color: colorScheme.onSurface.withValues(
-                    alpha: .55,
-                  ),
-                  fontSize: 10,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 1.3,
-                ),
+                style: AppTextStyles.labelSmall(context),
               ),
             ),
           ],
         ),
-        const SizedBox(height: 8),
+        AppSpacing.vXS,
         Text(
-          'Stuttgart, Germany',
-          style: TextStyle(
-            color: colorScheme.onSurface.withValues(
-              alpha: .35,
-            ),
-            fontSize: 12,
-          ),
+          context.l10n.stuttgartGermany,
+          style: AppTextStyles.bodySmall(context),
         ),
-        const SizedBox(height: 20),
-        const Row(
-          children: [
-            SocialLinksRow(),
-          ],
-        ),
+        AppSpacing.vLG,
+        const SocialLinksRow(),
       ],
     );
   }
@@ -241,17 +191,17 @@ class TopBarMobileMenu extends StatelessWidget {
         top: false,
         child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(
-            24,
-            12,
-            24,
-            28,
+            AppSpacing.lg,
+            AppSpacing.sm,
+            AppSpacing.lg,
+            AppSpacing.xl,
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _buildDragHandle(context),
-              const SizedBox(height: 28),
+              AppSpacing.vXL,
               _buildNavigation(context),
               _buildDivider(context),
               _buildLanguageSection(context),

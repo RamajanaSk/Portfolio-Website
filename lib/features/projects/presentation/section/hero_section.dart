@@ -139,29 +139,28 @@ class _HeroInformation extends StatelessWidget {
         const SizedBox(height: 24),
         Text(
           project.name,
-          style: AppTextStyles.projectName(
-            context,
+          style: AppTextStyles.displayLarge(context).copyWith(
             color: accent,
           ),
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 16),
         ConstrainedBox(
           constraints: const BoxConstraints(
             maxWidth: 580,
           ),
           child: Text(
             project.subtitle,
-            style: AppTextStyles.projectSubtitle(context),
+            style: AppTextStyles.headlineSmall(context),
           ),
         ),
-        const SizedBox(height: 28),
+        const SizedBox(height: 32),
         ConstrainedBox(
           constraints: const BoxConstraints(
             maxWidth: 520,
           ),
           child: Text(
             project.shortDescription,
-            style: AppTextStyles.projectShortDescription(context),
+            style: AppTextStyles.bodyLarge(context),
           ),
         ),
         const SizedBox(height: 32),

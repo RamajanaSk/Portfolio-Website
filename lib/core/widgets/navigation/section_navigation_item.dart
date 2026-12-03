@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ramajana05/core/theme/app_text_styles.dart';
 
 class SectionNavigationItem {
   final String number;
@@ -66,15 +67,10 @@ class SectionScrollNavigation extends StatelessWidget {
                     ),
                     child: Text(
                       sections[i].number,
-                      style: TextStyle(
+                      style: AppTextStyles.labelSmall(context).copyWith(
                         color: i == activeIndex
                             ? sections[i].color
                             : foreground.withValues(alpha: 0.45),
-                        fontSize: 12,
-                        fontWeight: i == activeIndex
-                            ? FontWeight.w900
-                            : FontWeight.w600,
-                        letterSpacing: 1,
                       ),
                     ),
                   ),

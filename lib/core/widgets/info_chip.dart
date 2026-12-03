@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ramajana05/core/theme/app_text_styles.dart';
 
 class InfoChip extends StatefulWidget {
   final String text;
@@ -111,11 +112,7 @@ class _InfoChipState extends State<InfoChip> {
               AnimatedDefaultTextStyle(
                 duration: const Duration(milliseconds: 180),
                 curve: Curves.easeOutCubic,
-                style: TextStyle(
-                  fontSize: 13,
-                  height: 1.1,
-                  fontWeight: FontWeight.w600,
-                  letterSpacing: _isHovered ? 0.65 : 0.45,
+                style: AppTextStyles.labelLarge(context).copyWith(
                   color: colorScheme.onSurface.withValues(
                     alpha: _isHovered ? 0.95 : 0.72,
                   ),

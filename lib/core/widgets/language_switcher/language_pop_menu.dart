@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-
 import 'package:ramajana05/core/extensions/localization_extension.dart';
+import 'package:ramajana05/core/theme/app_text_styles.dart';
 import 'package:ramajana05/main.dart';
 
 class LanguagePopupMenu extends StatefulWidget {
@@ -21,7 +21,6 @@ class _LanguagePopupMenuState extends State<LanguagePopupMenu>
   @override
   void initState() {
     super.initState();
-
     WidgetsBinding.instance.addObserver(this);
   }
 
@@ -29,7 +28,19 @@ class _LanguagePopupMenuState extends State<LanguagePopupMenu>
   void didChangeDependencies() {
     super.didChangeDependencies();
 
-    _lastSize = MediaQuery.sizeOf(context);
+    final currentSize = MediaQuery.sizeOf(context);
+
+    if (_lastSize != null && _lastSize != currentSize) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+
+        if (_menuController.isOpen) {
+          _menuController.close();
+        }
+      });
+    }
+
+    _lastSize = currentSize;
   }
 
   @override
@@ -39,10 +50,10 @@ class _LanguagePopupMenuState extends State<LanguagePopupMenu>
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
 
-      final newSize = MediaQuery.sizeOf(context);
+      final currentSize = MediaQuery.sizeOf(context);
 
-      if (_lastSize != newSize) {
-        _lastSize = newSize;
+      if (_lastSize != currentSize) {
+        _lastSize = currentSize;
 
         if (_menuController.isOpen) {
           _menuController.close();
@@ -54,138 +65,15 @@ class _LanguagePopupMenuState extends State<LanguagePopupMenu>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-
-    if (_menuController.isOpen) {
-      _menuController.close();
-    }
-
     super.dispose();
   }
 
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-
-    final isEnglish = Localizations.localeOf(context).languageCode == 'en';
-
-    return MenuAnchor(
-      controller: _menuController,
-
-      alignmentOffset: const Offset(
-        -120,
-        10,
-      ),
-
-      style: MenuStyle(
-        backgroundColor: WidgetStatePropertyAll(
-          colorScheme.surface,
-        ),
-        surfaceTintColor: const WidgetStatePropertyAll(
-          Colors.transparent,
-        ),
-        elevation: const WidgetStatePropertyAll(0),
-        padding: const WidgetStatePropertyAll(
-          EdgeInsets.all(6),
-        ),
-        shape: WidgetStatePropertyAll(
-          RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-            side: BorderSide(
-              color: colorScheme.onSurface.withValues(
-                alpha: .08,
-              ),
-            ),
-          ),
-        ),
-      ),
-
-      // =========================================================
-      // DROPDOWN CONTENT
-      // =========================================================
-
-      menuChildren: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(
-            14,
-            10,
-            14,
-            7,
-          ),
-          child: SizedBox(
-            width: 150,
-            child: Text(
-              'LANGUAGE',
-              style: TextStyle(
-                color: colorScheme.onSurface.withValues(
-                  alpha: .35,
-                ),
-                fontSize: 9,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 1.8,
-              ),
-            ),
-          ),
-        ),
-        _LanguageMenuItem(
-          code: 'DE',
-          name: context.l10n.german,
-          active: !isEnglish,
-          onPressed: () {
-            _changeLanguage(
-              context,
-              'de',
-            );
-          },
-        ),
-        _LanguageMenuItem(
-          code: 'EN',
-          name: 'English',
-          active: isEnglish,
-          onPressed: () {
-            _changeLanguage(
-              context,
-              'en',
-            );
-          },
-        ),
-      ],
-
-      // =========================================================
-      // ORIGINAL BUTTON
-      // =========================================================
-
-      builder: (
-        context,
-        controller,
-        child,
-      ) {
-        return InkWell(
-          onTap: () {
-            if (controller.isOpen) {
-              controller.close();
-            } else {
-              controller.open();
-            }
-          },
-          borderRadius: BorderRadius.circular(6),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 10,
-              vertical: 6,
-            ),
-            child: Text(
-              isEnglish ? 'EN' : 'DE',
-              style: TextStyle(
-                color: colorScheme.onSurface,
-                fontSize: 13,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 1.2,
-              ),
-            ),
-          ),
-        );
-      },
-    );
+  void _toggleMenu() {
+    if (_menuController.isOpen) {
+      _menuController.close();
+    } else {
+      _menuController.open();
+    }
   }
 
   void _changeLanguage(
@@ -199,11 +87,84 @@ class _LanguagePopupMenuState extends State<LanguagePopupMenu>
       Locale(languageCode),
     );
   }
-}
 
-// =============================================================
-// LANGUAGE MENU ITEM
-// =============================================================
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final l10n = context.l10n;
+
+    final isEnglish = Localizations.localeOf(context).languageCode == 'en';
+
+    return MenuAnchor(
+      controller: _menuController,
+      alignmentOffset: const Offset(-120, 8),
+      style: MenuStyle(
+        backgroundColor: WidgetStatePropertyAll(
+          colors.surface,
+        ),
+        surfaceTintColor: const WidgetStatePropertyAll(
+          Colors.transparent,
+        ),
+        elevation: const WidgetStatePropertyAll(0),
+        padding: const WidgetStatePropertyAll(
+          EdgeInsets.all(8),
+        ),
+        shape: WidgetStatePropertyAll(
+          RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+            side: BorderSide(
+              color: colors.outlineVariant,
+            ),
+          ),
+        ),
+      ),
+      menuChildren: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(
+            16,
+            8,
+            16,
+            8,
+          ),
+          child: SizedBox(
+            width: 160,
+            child: Text(
+              'LANGUAGE',
+              style: AppTextStyles.labelSmall(context),
+            ),
+          ),
+        ),
+        _LanguageMenuItem(
+          code: 'DE',
+          name: l10n.german,
+          active: !isEnglish,
+          onPressed: () => _changeLanguage(context, 'de'),
+        ),
+        _LanguageMenuItem(
+          code: 'EN',
+          name: 'English',
+          active: isEnglish,
+          onPressed: () => _changeLanguage(context, 'en'),
+        ),
+      ],
+      builder: (context, controller, child) {
+        return TextButton(
+          onPressed: _toggleMenu,
+          style: TextButton.styleFrom(
+            padding: const EdgeInsets.symmetric(
+              horizontal: 12,
+              vertical: 8,
+            ),
+          ),
+          child: Text(
+            isEnglish ? 'EN' : 'DE',
+            style: AppTextStyles.labelLarge(context),
+          ),
+        );
+      },
+    );
+  }
+}
 
 class _LanguageMenuItem extends StatelessWidget {
   final String code;
@@ -220,77 +181,68 @@ class _LanguageMenuItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
+    final colors = Theme.of(context).colorScheme;
 
-    return MenuItemButton(
-      onPressed: onPressed,
-      style: ButtonStyle(
-        padding: const WidgetStatePropertyAll(
-          EdgeInsets.zero,
-        ),
-        overlayColor: WidgetStatePropertyAll(
-          colorScheme.primary.withValues(
-            alpha: .05,
+    return Semantics(
+      selected: active,
+      child: MenuItemButton(
+        onPressed: onPressed,
+        style: ButtonStyle(
+          padding: const WidgetStatePropertyAll(
+            EdgeInsets.zero,
+          ),
+          overlayColor: WidgetStatePropertyAll(
+            colors.primary.withValues(alpha: 0.05),
           ),
         ),
-      ),
-      child: Container(
-        width: 170,
-        height: 44,
-        margin: const EdgeInsets.symmetric(
-          horizontal: 2,
-        ),
-        padding: const EdgeInsets.symmetric(
-          horizontal: 12,
-        ),
-        decoration: BoxDecoration(
-          color: active
-              ? colorScheme.primary.withValues(
-                  alpha: .07,
-                )
-              : Colors.transparent,
-          borderRadius: BorderRadius.circular(7),
-        ),
-        child: Row(
-          children: [
-            SizedBox(
-              width: 30,
-              child: Text(
-                code,
-                style: TextStyle(
-                  color: active
-                      ? colorScheme.primary
-                      : colorScheme.onSurface.withValues(
-                          alpha: .35,
-                        ),
-                  fontSize: 10,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 1,
+        child: Container(
+          width: 176,
+          constraints: const BoxConstraints(
+            minHeight: 48,
+          ),
+          padding: const EdgeInsets.symmetric(
+            horizontal: 12,
+            vertical: 8,
+          ),
+          decoration: BoxDecoration(
+            color: active
+                ? colors.primary.withValues(alpha: 0.07)
+                : Colors.transparent,
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Row(
+            children: [
+              SizedBox(
+                width: 32,
+                child: Text(
+                  code,
+                  style: AppTextStyles.labelSmall(context).copyWith(
+                    color: active ? colors.primary : colors.onSurfaceVariant,
+                  ),
                 ),
               ),
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text(
-                name,
-                style: TextStyle(
-                  color: active
-                      ? colorScheme.onSurface
-                      : colorScheme.onSurface.withValues(
-                          alpha: .65,
-                        ),
-                  fontSize: 13,
-                  fontWeight: active ? FontWeight.w600 : FontWeight.w400,
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  name,
+                  style: AppTextStyles.bodySmall(context).copyWith(
+                    color: active ? colors.onSurface : colors.onSurfaceVariant,
+                  ),
                 ),
               ),
-            ),
-            if (active)
-              Icon(
-                Icons.check_rounded,
-                size: 16,
-                color: colorScheme.primary,
+              const SizedBox(width: 8),
+              SizedBox(
+                width: 16,
+                child: active
+                    ? Icon(
+                        Icons.check_rounded,
+                        size: 16,
+                        color: colors.primary,
+                      )
+                    : null,
               ),
-          ],
+            ],
+          ),
         ),
       ),
     );

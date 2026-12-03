@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ramajana05/core/theme/app_text_styles.dart';
 
 class TechChip extends StatelessWidget {
   final String label;
@@ -46,12 +47,9 @@ class TechChip extends StatelessWidget {
           const SizedBox(width: 8),
           Text(
             label,
-            style: TextStyle(
+            style: AppTextStyles.labelSmall(context).copyWith(
               color: Colors.white.withValues(alpha: 0.72),
-              fontSize: 11,
-              height: 1,
-              fontWeight: FontWeight.w500,
-              letterSpacing: 0.25,
+              letterSpacing: 0.5,
             ),
           ),
         ],

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ramajana05/core/theme/app_text_styles.dart';
 
 class HomeExpertiseSection extends StatelessWidget {
   final int? projectCount;
@@ -7,14 +8,6 @@ class HomeExpertiseSection extends StatelessWidget {
     super.key,
     this.projectCount,
   }) : assert(projectCount == null || projectCount >= 0);
-
-  static const _gradient = LinearGradient(
-    colors: [
-      Color(0xFFFF299D),
-      Color(0xFF942BEA),
-      Color(0xFF08BCEB),
-    ],
-  );
 
   static const _items = [
     _ExpertiseData(
@@ -148,19 +141,14 @@ class _ProjectBadge extends StatelessWidget {
           children: [
             TextSpan(
               text: count.toString().padLeft(2, '0'),
-              style: TextStyle(
+              style: AppTextStyles.headlineSmall(context).copyWith(
                 color: accent,
-                fontSize: 23,
-                fontWeight: FontWeight.w900,
               ),
             ),
             TextSpan(
               text: count == 1 ? '  PROJECT BUILT' : '  PROJECTS BUILT',
-              style: TextStyle(
+              style: AppTextStyles.labelSmall(context).copyWith(
                 color: foreground.withValues(alpha: 0.75),
-                fontSize: 10,
-                fontWeight: FontWeight.w800,
-                letterSpacing: 1,
               ),
             ),
           ],
@@ -237,11 +225,8 @@ class _ExpertiseCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     '${data.number} /',
-                    style: TextStyle(
+                    style: AppTextStyles.labelSmall(context).copyWith(
                       color: foreground.withValues(alpha: 0.4),
-                      fontSize: 13,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 1.5,
                     ),
                   ),
                 ),
@@ -268,12 +253,8 @@ class _ExpertiseCard extends StatelessWidget {
             const SizedBox(height: 30),
             Text(
               data.title,
-              style: TextStyle(
+              style: AppTextStyles.headlineSmall(context).copyWith(
                 color: foreground,
-                fontSize: 26,
-                fontWeight: FontWeight.w900,
-                letterSpacing: 0.5,
-                height: 1.2,
               ),
             ),
             const SizedBox(height: 12),
@@ -285,21 +266,15 @@ class _ExpertiseCard extends StatelessWidget {
             const SizedBox(height: 20),
             Text(
               data.tagline,
-              style: TextStyle(
+              style: AppTextStyles.labelSmall(context).copyWith(
                 color: accent,
-                fontSize: 10,
-                fontWeight: FontWeight.w800,
-                letterSpacing: 1.1,
-                height: 1.6,
               ),
             ),
             const SizedBox(height: 12),
             Text(
               data.description,
-              style: TextStyle(
+              style: AppTextStyles.bodySmall(context).copyWith(
                 color: foreground.withValues(alpha: 0.66),
-                fontSize: 13,
-                height: 1.8,
               ),
             ),
             const SizedBox(height: 24),
@@ -322,10 +297,9 @@ class _ExpertiseCard extends StatelessWidget {
                     ),
                     child: Text(
                       skill,
-                      style: TextStyle(
+                      style: AppTextStyles.labelSmall(context).copyWith(
                         color: foreground.withValues(alpha: 0.8),
-                        fontSize: 10,
-                        fontWeight: FontWeight.w600,
+                        letterSpacing: 0.5,
                       ),
                     ),
                   ),
@@ -351,10 +325,8 @@ class _ExpertiseCard extends StatelessWidget {
                   TextSpan(text: data.focus),
                 ],
               ),
-              style: TextStyle(
+              style: AppTextStyles.bodySmall(context).copyWith(
                 color: foreground.withValues(alpha: 0.55),
-                fontSize: 11,
-                height: 1.6,
               ),
             ),
           ],

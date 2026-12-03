@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:ramajana05/core/extensions/localization_extension.dart';
+import 'package:ramajana05/core/theme/app_text_styles.dart';
 import 'package:ramajana05/core/utils/file_downloader.dart';
 import 'package:ramajana05/core/widgets/minimal_action.dart';
 
@@ -39,21 +40,18 @@ class AboutMeSection extends StatelessWidget {
                   const SizedBox(height: 36),
                   Text(
                     context.l10n.role,
-                    style: TextStyle(
-                      fontSize: 58,
-                      height: 1.0,
-                      fontWeight: FontWeight.w900,
+                    style: AppTextStyles.displayLarge(context).copyWith(
                       color: Colors.white,
-                      letterSpacing: 5,
                     ),
                   ),
                   const SizedBox(height: 32),
                   Text(
-                    "I build modern mobile applications with a focus on clean UI, immersive experiences and scalable architecture. My background combines Flutter, Fullstack Development and creative technologies such as Unity and VR.",
-                    style: TextStyle(
-                      fontSize: 20,
-                      height: 1.9,
-                      color: Colors.white.withOpacity(0.72),
+                    'I build modern mobile applications with a focus on clean UI, '
+                    'immersive experiences and scalable architecture. My background '
+                    'combines Flutter, Fullstack Development and creative technologies '
+                    'such as Unity and VR.',
+                    style: AppTextStyles.bodyLarge(context).copyWith(
+                      color: Colors.white.withValues(alpha: 0.72),
                     ),
                   ),
                   const SizedBox(height: 42),

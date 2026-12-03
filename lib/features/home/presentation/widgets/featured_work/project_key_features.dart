@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:ramajana05/core/theme/app_colors.dart';
+import 'package:ramajana05/core/theme/app_text_styles.dart';
 
 class ProjectKeyFeatures extends StatelessWidget {
   final List<String> features;
@@ -42,11 +43,8 @@ class ProjectKeyFeatures extends StatelessWidget {
               children: [
                 Text(
                   'KEY FEATURES',
-                  style: TextStyle(
+                  style: AppTextStyles.labelSmall(context).copyWith(
                     color: accentColor,
-                    fontSize: 11,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 1.5,
                   ),
                 ),
                 const SizedBox(width: 16),
@@ -58,10 +56,8 @@ class ProjectKeyFeatures extends StatelessWidget {
                 const SizedBox(width: 16),
                 Text(
                   '01 — ${visibleFeatures.length.toString().padLeft(2, '0')}',
-                  style: TextStyle(
+                  style: AppTextStyles.labelSmall(context).copyWith(
                     color: foreground.withValues(alpha: 0.4),
-                    fontSize: 11,
-                    fontWeight: FontWeight.w600,
                   ),
                 ),
               ],
@@ -217,11 +213,8 @@ class _FeatureCardState extends State<_FeatureCard> {
                 const Spacer(),
                 Text(
                   (widget.index + 1).toString().padLeft(2, '0'),
-                  style: TextStyle(
+                  style: AppTextStyles.labelSmall(context).copyWith(
                     color: foreground.withValues(alpha: 0.25),
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 1.5,
                   ),
                 ),
               ],
@@ -229,21 +222,16 @@ class _FeatureCardState extends State<_FeatureCard> {
             const SizedBox(height: 18),
             Text(
               title,
-              style: TextStyle(
+              style: AppTextStyles.titleLarge(context).copyWith(
                 color: foreground,
-                fontSize: 18,
-                fontWeight: FontWeight.w700,
-                height: 1.3,
               ),
             ),
             if (description.isNotEmpty) ...[
               const SizedBox(height: 8),
               Text(
                 description,
-                style: TextStyle(
+                style: AppTextStyles.bodySmall(context).copyWith(
                   color: foreground.withValues(alpha: 0.6),
-                  fontSize: 14,
-                  height: 1.5,
                 ),
               ),
             ],

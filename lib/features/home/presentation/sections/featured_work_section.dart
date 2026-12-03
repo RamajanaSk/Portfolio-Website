@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import 'package:ramajana05/core/extensions/localization_extension.dart';
 import 'package:ramajana05/core/theme/app_colors.dart';
+import 'package:ramajana05/core/theme/app_text_styles.dart';
 import 'package:ramajana05/core/widgets/text/section_header.dart';
 
 import 'package:ramajana05/data/dummyData.dart';
@@ -318,26 +319,23 @@ class _ShowcaseImageState extends State<_ShowcaseImage> {
           ),
 
           // Bottom label
-          const Positioned(
+          Positioned(
             bottom: 44,
             left: 20,
             right: 20,
             child: Row(
               children: [
-                Icon(
+                const Icon(
                   Icons.location_on_outlined,
                   color: Colors.white,
                   size: 18,
                 ),
-                SizedBox(width: 8),
+                const SizedBox(width: 8),
                 Expanded(
                   child: Text(
                     'EXPLORE THE REAL WORLD',
-                    style: TextStyle(
+                    style: AppTextStyles.labelSmall(context).copyWith(
                       color: Colors.white,
-                      fontSize: 11,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 1.5,
                     ),
                   ),
                 ),
@@ -443,15 +441,12 @@ class _ShowcaseContent extends StatelessWidget {
               const SizedBox(width: 8),
               Text(
                 'FEATURED PROJECT',
-                style: TextStyle(
+                style: AppTextStyles.labelSmall(context).copyWith(
                   color: AppColors.blue,
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 1.5,
                 ),
               ),
               const Spacer(),
-              Icon(
+              const Icon(
                 Icons.arrow_outward_rounded,
                 color: AppColors.blue,
                 size: 22,
@@ -461,32 +456,24 @@ class _ShowcaseContent extends StatelessWidget {
           const SizedBox(height: 20),
           Text(
             project.name,
-            style: TextStyle(
+            style: AppTextStyles.headlineLarge(context).copyWith(
               color: foreground,
-              fontSize: compact ? 27 : 34,
-              fontWeight: FontWeight.w800,
-              letterSpacing: -1,
             ),
           ),
           const SizedBox(height: 10),
           Text(
             project.catchPhrase,
-            style: TextStyle(
+            style: AppTextStyles.labelLarge(context).copyWith(
               color: AppColors.blue,
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-              height: 1.5,
             ),
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: 16),
           Text(
             project.shortDescription,
             maxLines: 3,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(
+            style: AppTextStyles.bodySmall(context).copyWith(
               color: foreground.withValues(alpha: 0.65),
-              fontSize: 14,
-              height: 1.65,
             ),
           ),
           const SizedBox(height: 22),
@@ -542,20 +529,17 @@ class _ShowcaseContent extends StatelessWidget {
               color: AppColors.blue,
               borderRadius: BorderRadius.circular(12),
             ),
-            child: const Row(
+            child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
                   'EXPLORE PROJECT',
-                  style: TextStyle(
+                  style: AppTextStyles.labelLarge(context).copyWith(
                     color: Colors.white,
-                    fontWeight: FontWeight.w700,
-                    fontSize: 12,
-                    letterSpacing: 1.1,
                   ),
                 ),
-                SizedBox(width: 12),
-                Icon(
+                const SizedBox(width: 12),
+                const Icon(
                   Icons.arrow_forward_rounded,
                   color: Colors.white,
                   size: 18,
@@ -592,10 +576,8 @@ class _TechChip extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: TextStyle(
+        style: AppTextStyles.labelSmall(context).copyWith(
           color: foreground.withValues(alpha: 0.8),
-          fontSize: 11,
-          fontWeight: FontWeight.w600,
         ),
       ),
     );
@@ -622,28 +604,20 @@ class _InfoStat extends StatelessWidget {
       children: [
         Text(
           label,
-          style: TextStyle(
+          style: AppTextStyles.labelSmall(context).copyWith(
             color: foreground.withValues(alpha: 0.45),
-            fontSize: 9,
-            fontWeight: FontWeight.w700,
-            letterSpacing: 1,
           ),
         ),
         const SizedBox(height: 8),
         Text(
           value,
-          style: TextStyle(
-            color: foreground,
-            fontSize: 15,
-            fontWeight: FontWeight.w800,
-          ),
+          style: AppTextStyles.titleMedium(context),
         ),
         const SizedBox(height: 4),
         Text(
           detail,
-          style: TextStyle(
+          style: AppTextStyles.bodySmall(context).copyWith(
             color: foreground.withValues(alpha: 0.55),
-            fontSize: 11,
           ),
         ),
       ],

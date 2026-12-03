@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ramajana05/core/theme/app_text_styles.dart';
 
 class MinimalAction extends StatefulWidget {
   final IconData icon;
@@ -45,12 +46,10 @@ class _MinimalActionState extends State<MinimalAction> {
               const SizedBox(width: 10),
               AnimatedDefaultTextStyle(
                 duration: const Duration(milliseconds: 220),
-                style: TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w600,
-                  letterSpacing: 0.3,
-                  color:
-                      hovered ? Colors.white : Colors.white.withOpacity(0.72),
+                style: AppTextStyles.labelLarge(context).copyWith(
+                  color: Colors.white.withValues(
+                    alpha: hovered ? 1.0 : 0.72,
+                  ),
                 ),
                 child: Text(widget.text),
               ),

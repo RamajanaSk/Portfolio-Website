@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:ramajana05/core/theme/app_colors.dart';
+import 'package:ramajana05/core/theme/app_text_styles.dart';
 
 class FeaturedWorkFooter extends StatelessWidget {
   final VoidCallback onViewAllPressed;
@@ -19,10 +20,8 @@ class FeaturedWorkFooter extends StatelessWidget {
 
         final description = Text(
           'From academic research to an independent mobile project.',
-          style: TextStyle(
+          style: AppTextStyles.bodySmall(context).copyWith(
             color: foreground.withValues(alpha: 0.5),
-            fontSize: 14,
-            height: 1.5,
           ),
         );
 
@@ -35,19 +34,15 @@ class FeaturedWorkFooter extends StatelessWidget {
               vertical: 14,
             ),
           ),
-          child: const Row(
+          child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
                 'VIEW ALL PROJECTS',
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 1.2,
-                ),
+                style: AppTextStyles.labelLarge(context),
               ),
-              SizedBox(width: 8),
-              Icon(
+              const SizedBox(width: 8),
+              const Icon(
                 Icons.arrow_outward_rounded,
                 size: 17,
               ),

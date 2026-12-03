@@ -1,44 +1,53 @@
 import 'package:flutter/material.dart';
+import 'package:ramajana05/core/theme/app_text_styles.dart';
 
 class CustomeDropdownMenu extends StatefulWidget {
   final bool isVisible;
 
-  CustomeDropdownMenu({Key? key, required this.isVisible}) : super(key: key);
+  const CustomeDropdownMenu({
+    super.key,
+    required this.isVisible,
+  });
 
   @override
-  _CustomeDropdownMenuState createState() => _CustomeDropdownMenuState();
+  State<CustomeDropdownMenu> createState() => _CustomeDropdownMenuState();
 }
 
 class _CustomeDropdownMenuState extends State<CustomeDropdownMenu> {
-  Color boxColor = Colors.blue; // Default color of the right box
+  Color _boxColor = Colors.blue;
+
+  void _onHover(Color color) {
+    if (_boxColor == color) return;
+
+    setState(() {
+      _boxColor = color;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
+    final menuHeight = MediaQuery.sizeOf(context).height * 0.30;
+
     return Visibility(
       visible: widget.isVisible,
       child: Row(
-        children: <Widget>[
+        children: [
           Expanded(
             child: CategoryMenu(
-              onHover: (Color color) {
-                setState(() {
-                  boxColor = color;
-                });
-              },
+              onHover: _onHover,
             ),
           ),
           Expanded(
             child: Container(
-              decoration: BoxDecoration(
-                color: const Color.fromARGB(255, 34, 34, 34),
-                boxShadow: [],
-              ),
-              padding: EdgeInsets.all(20),
-              height: MediaQuery.of(context).size.height * 0.30,
-              child: Container(
+              color: const Color(0xFF222222),
+              padding: const EdgeInsets.all(24),
+              height: menuHeight,
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 200),
+                curve: Curves.easeInOut,
                 decoration: BoxDecoration(
-                  color: boxColor,
-                  borderRadius: BorderRadius.circular(12),
+                  color: _boxColor,
+                  borderRadius: BorderRadius.circular(16),
                 ),
               ),
             ),
@@ -50,107 +59,126 @@ class _CustomeDropdownMenuState extends State<CustomeDropdownMenu> {
 }
 
 class CategoryMenu extends StatelessWidget {
-  final Function(Color) onHover;
+  final ValueChanged<Color> onHover;
 
-  CategoryMenu({Key? key, required this.onHover}) : super(key: key);
+  const CategoryMenu({
+    super.key,
+    required this.onHover,
+  });
+
+  static const _categories = [
+    _MenuCategory(
+      title: 'GAMES',
+      color: Colors.red,
+      subCategories: [
+        'Flutter',
+        'Kotlin',
+        'Unity 2D',
+        'Unity 3D',
+        'Unity VR',
+      ],
+    ),
+    _MenuCategory(
+      title: 'ART & DESIGN',
+      color: Colors.cyan,
+      subCategories: [
+        'Adobe Illustrator',
+        'Adobe Photoshop',
+        'Blender',
+        'Figma',
+        'Krita',
+      ],
+    ),
+    _MenuCategory(
+      title: 'WRITINGS',
+      color: Colors.green,
+      subCategories: [
+        'Poetry',
+        'Short Stories',
+      ],
+    ),
+  ];
 
   @override
   Widget build(BuildContext context) {
-    List<Map<String, dynamic>> categories = [
-      {
-        'title': 'GAMES',
-        'color': Colors.red,
-        'subCategories': [
-          'Flutter',
-          'Kotlin',
-          'Unity 2D',
-          'Unity 3D',
-          'Unity VR'
-        ]
-      },
-      {
-        'title': 'ART & DESIGN',
-        'color': Colors.cyan,
-        'subCategories': [
-          'Adobe Illustrator',
-          'Adobe Photoshop',
-          'Blender',
-          'Figma',
-          'Krita'
-        ]
-      },
-      {
-        'title': 'WRITINGS',
-        'color': Colors.green,
-        'subCategories': ['Poetry', 'Short Stories']
-      },
-    ];
-
     return Container(
-      color: const Color.fromARGB(255, 34, 34, 34),
-      height: MediaQuery.of(context).size.height * 0.30,
-      child: GridView.custom(
-        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+      color: const Color(0xFF222222),
+      height: MediaQuery.sizeOf(context).height * 0.30,
+      child: GridView.builder(
+        padding: const EdgeInsets.all(16),
+        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: 3,
-          childAspectRatio: 1.0,
-          mainAxisSpacing: 10,
-          crossAxisSpacing: 10,
+          childAspectRatio: 1,
+          mainAxisSpacing: 16,
+          crossAxisSpacing: 16,
         ),
-        childrenDelegate: SliverChildBuilderDelegate(
-          (context, index) {
-            return _buildCategory(categories[index]['title'],
-                categories[index]['color'], categories[index]['subCategories']);
-          },
-          childCount: categories.length,
-          findChildIndexCallback: (Key key) {
-            final ValueKey valueKey = key as ValueKey;
-            final String name = valueKey.value;
-            return categories.indexWhere((element) => element['title'] == name);
-          },
-        ),
+        itemCount: _categories.length,
+        itemBuilder: (context, index) {
+          return _buildCategory(
+            context,
+            _categories[index],
+          );
+        },
       ),
     );
   }
 
   Widget _buildCategory(
-      String title, Color hoverColor, List<String> subCategories) {
-    return Container(
-      key: ValueKey(title),
-      margin: EdgeInsets.all(20),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          MouseRegion(
-            onEnter: (_) => onHover(hoverColor),
-            onExit: (_) => onHover(Colors.blue),
-            child: Container(
-              padding: EdgeInsets.all(8),
-              color: const Color.fromARGB(255, 31, 31, 31),
-              child: Text(title,
-                  style: TextStyle(
-                      color: Colors.white, fontWeight: FontWeight.bold)),
+    BuildContext context,
+    _MenuCategory category,
+  ) {
+    return Column(
+      key: ValueKey(category.title),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        MouseRegion(
+          onEnter: (_) => onHover(category.color),
+          onExit: (_) => onHover(Colors.blue),
+          child: Container(
+            padding: const EdgeInsets.all(8),
+            color: const Color(0xFF1F1F1F),
+            child: Text(
+              category.title,
+              style: AppTextStyles.titleMedium(context).copyWith(
+                color: Colors.white,
+              ),
             ),
           ),
-          Column(
-            children: subCategories
-                .map((subCategory) => InkWell(
-                      onTap: () {
-                        // Add your action here, e.g., navigation or dialog
-                        print('$subCategory clicked');
-                      },
-                      child: Container(
-                        padding:
-                            EdgeInsets.symmetric(vertical: 4, horizontal: 8),
-                        alignment: Alignment.centerLeft,
-                        child: Text(subCategory,
-                            style:
-                                TextStyle(color: Colors.white, fontSize: 14)),
-                      ),
-                    ))
-                .toList(),
+        ),
+        const SizedBox(height: 8),
+        ...category.subCategories.map(
+          (subCategory) => InkWell(
+            onTap: () {
+              debugPrint('$subCategory clicked');
+            },
+            child: Container(
+              padding: const EdgeInsets.symmetric(
+                vertical: 4,
+                horizontal: 8,
+              ),
+              alignment: Alignment.centerLeft,
+              child: Text(
+                subCategory,
+                style: AppTextStyles.bodySmall(context).copyWith(
+                  color: Colors.white,
+                ),
+              ),
+            ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
+}
+
+class _MenuCategory {
+  final String title;
+  final Color color;
+  final List<String> subCategories;
+
+  const _MenuCategory({
+    required this.title,
+    required this.color,
+    required this.subCategories,
+  });
 }

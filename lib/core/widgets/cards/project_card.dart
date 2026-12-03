@@ -213,11 +213,8 @@ class ProjectCard extends StatelessWidget {
                     date,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
+                    style: AppTextStyles.bodySmall(context).copyWith(
                       color: foreground.withValues(alpha: 0.5),
-                      fontSize: veryCompact ? 10 : 11,
-                      fontWeight: FontWeight.w500,
-                      letterSpacing: 0.4,
                     ),
                   ),
                 ),
@@ -230,24 +227,18 @@ class ProjectCard extends StatelessWidget {
             maxLines: compact ? 3 : 2,
             overflow: TextOverflow.ellipsis,
             softWrap: true,
-            style: AppTextStyles.titleProjectCard(context).copyWith(
+            style: AppTextStyles.headlineSmall(context).copyWith(
               color: foreground,
-              fontSize: veryCompact ? 22 : null,
-              fontWeight: FontWeight.w800,
-              height: 1.15,
-              letterSpacing: -0.6,
             ),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 8),
           Text(
             catchPhrase,
             maxLines: compact ? 5 : 4,
             overflow: TextOverflow.ellipsis,
             softWrap: true,
-            style: AppTextStyles.description(context).copyWith(
+            style: AppTextStyles.bodySmall(context).copyWith(
               color: foreground.withValues(alpha: 0.6),
-              fontSize: veryCompact ? 12 : null,
-              height: 1.6,
             ),
           ),
           const SizedBox(height: 20),
@@ -380,10 +371,8 @@ class ProjectCard extends StatelessWidget {
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.center,
-              style: TextStyle(
+              style: AppTextStyles.bodySmall(context).copyWith(
                 color: foreground.withValues(alpha: 0.5),
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
               ),
             ),
           ],

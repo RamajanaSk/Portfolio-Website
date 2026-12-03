@@ -1,7 +1,6 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
-
 import 'package:ramajana05/core/theme/app_colors.dart';
 import 'package:ramajana05/core/theme/app_text_styles.dart';
 
@@ -22,22 +21,24 @@ class TopBarButton extends StatefulWidget {
 }
 
 class _TopBarButtonState extends State<TopBarButton> {
-  static final Random _random = Random();
+  static final _random = Random();
 
-  static const _animationDuration = Duration(
-    milliseconds: 200,
-  );
+  static const _animationDuration = Duration(milliseconds: 200);
+  static const _animationCurve = Curves.easeInOutCubic;
+
+  static const double _verticalPadding = 8;
+  static const double _indicatorHeight = 2;
 
   bool _isHovered = false;
 
   Color? _hoverColor;
   Color? _selectedColor;
 
-  // ================================================
-  // HOVER COLORS
-  // ================================================
+  // ─────────────────────────────────────────────
+  // Colors
+  // ─────────────────────────────────────────────
 
-  List<Color> _getHoverColors() {
+  List<Color> get _hoverColors {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return [
@@ -47,9 +48,32 @@ class _TopBarButtonState extends State<TopBarButton> {
     ];
   }
 
-  // ================================================
-  // HOVER
-  // ================================================
+  Color _resolveTextColor(ColorScheme colors) {
+    if (widget.onPressed == null) {
+      return colors.onSurface.withValues(alpha: 0.38);
+    }
+
+    if (widget.isActive) {
+      return _selectedColor ?? colors.primary;
+    }
+
+    if (_isHovered) {
+      return _hoverColor ?? colors.primary;
+    }
+
+    return colors.onSurface;
+  }
+
+  Color _generateHoverColor() {
+    final availableColors =
+        _hoverColors.where((color) => color != _hoverColor).toList();
+
+    return availableColors[_random.nextInt(availableColors.length)];
+  }
+
+  // ─────────────────────────────────────────────
+  // Interaction
+  // ─────────────────────────────────────────────
 
   void _onHover(bool isHovered) {
     if (_isHovered == isHovered) return;
@@ -58,24 +82,18 @@ class _TopBarButtonState extends State<TopBarButton> {
       _isHovered = isHovered;
 
       if (isHovered && !widget.isActive) {
-        final availableColors =
-            _getHoverColors().where((color) => color != _hoverColor).toList();
-
-        _hoverColor = availableColors[_random.nextInt(availableColors.length)];
+        _hoverColor = _generateHoverColor();
       }
     });
   }
 
-  // ================================================
-  // SELECTION
-  // ================================================
-
   void _onPressed() {
     if (!widget.isActive) {
+      final colors = Theme.of(context).colorScheme;
+
       setState(() {
-        _selectedColor = _isHovered
-            ? _hoverColor ?? Theme.of(context).colorScheme.primary
-            : Theme.of(context).colorScheme.primary;
+        _selectedColor =
+            _isHovered ? _hoverColor ?? colors.primary : colors.primary;
       });
     }
 
@@ -91,72 +109,71 @@ class _TopBarButtonState extends State<TopBarButton> {
     }
   }
 
-  // ================================================
-  // BUILD
-  // ================================================
+  // ─────────────────────────────────────────────
+  // Build
+  // ─────────────────────────────────────────────
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textStyle = AppTextStyles.topBarTextButton(context);
+    final colors = Theme.of(context).colorScheme;
+    final textColor = _resolveTextColor(colors);
 
-    final Color textColor;
+    final duration = MediaQuery.of(context).disableAnimations
+        ? Duration.zero
+        : _animationDuration;
 
-    if (widget.isActive) {
-      textColor = _selectedColor ?? colorScheme.primary;
-    } else if (_isHovered && _hoverColor != null) {
-      textColor = _hoverColor!;
-    } else {
-      textColor = textStyle.color ?? colorScheme.onSurface;
-    }
+    final textStyle = AppTextStyles.labelLarge(context).copyWith(
+      color: textColor,
+    );
 
-    return TextButton(
-      onPressed: widget.onPressed != null ? _onPressed : null,
-      onHover: _onHover,
-      style: TextButton.styleFrom(
-        overlayColor: Colors.transparent,
-      ),
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          // NAVIGATION TEXT
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 7),
-            child: AnimatedDefaultTextStyle(
-              duration: _animationDuration,
-              curve: Curves.easeInOut,
-              style: textStyle.copyWith(
-                color: textColor,
-                fontWeight:
-                    widget.isActive ? FontWeight.w700 : textStyle.fontWeight,
+    return Semantics(
+      selected: widget.isActive,
+      child: TextButton(
+        onPressed: widget.onPressed != null ? _onPressed : null,
+        onHover: _onHover,
+        style: TextButton.styleFrom(
+          minimumSize: const Size(0, 48),
+        ),
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                vertical: _verticalPadding,
               ),
-              child: Text(
-                widget.text.toUpperCase(),
-              ),
-            ),
-          ),
-
-          // ACTIVE INDICATOR
-          Positioned(
-            bottom: 0,
-            left: 0,
-            right: 0,
-            child: AnimatedScale(
-              scale: widget.isActive ? 1.0 : 0.0,
-              duration: _animationDuration,
-              curve: Curves.easeInOutCubic,
-              alignment: Alignment.center,
-              child: AnimatedContainer(
-                duration: _animationDuration,
-                height: 2,
-                decoration: BoxDecoration(
-                  color: textColor,
-                  borderRadius: BorderRadius.circular(10),
+              child: AnimatedDefaultTextStyle(
+                duration: duration,
+                curve: _animationCurve,
+                style: textStyle,
+                child: Text(
+                  widget.text.toUpperCase(),
                 ),
               ),
             ),
-          ),
-        ],
+            Positioned(
+              bottom: 0,
+              left: 0,
+              right: 0,
+              child: AnimatedScale(
+                scale: widget.isActive ? 1 : 0,
+                duration: duration,
+                curve: _animationCurve,
+                alignment: Alignment.center,
+                child: AnimatedContainer(
+                  duration: duration,
+                  curve: _animationCurve,
+                  height: _indicatorHeight,
+                  decoration: BoxDecoration(
+                    color: textColor,
+                    borderRadius: const BorderRadius.all(
+                      Radius.circular(2),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

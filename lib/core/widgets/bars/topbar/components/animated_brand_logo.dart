@@ -160,7 +160,7 @@ class _AnimatedBrandLogoState extends State<AnimatedBrandLogo> {
     final accentColor = _brandColors[_colorIndex];
 
     // One shared text style for every letter.
-    final brandStyle = AppTextStyles.topBarTextButton(context).copyWith(
+    final brandStyle = AppTextStyles.labelLarge(context).copyWith(
       fontSize: _fontSize,
       fontWeight: FontWeight.w700,
       letterSpacing: _letterSpacing,

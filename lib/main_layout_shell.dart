@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:ramajana05/core/controller/home_scroll_controller.dart';
+import 'package:ramajana05/core/navigation/navigation_item.dart';
 import 'package:ramajana05/core/widgets/bars/topbar/top_bar.dart';
-import 'package:ramajana05/core/widgets/bars/topbar/models/top_bar_page.dart';
 
 class MainLayoutShell extends StatefulWidget {
   final Widget child;
@@ -24,26 +24,6 @@ class _MainLayoutShellState extends State<MainLayoutShell> {
   String? _currentPath;
 
   // ================================================
-  // ACTIVE PAGE
-  // ================================================
-
-  TopBarPage? _getActivePage(String path) {
-    if (path == '/') {
-      return TopBarPage.home;
-    }
-
-    if (path == '/projects' || path.startsWith('/projects/')) {
-      return TopBarPage.projects;
-    }
-
-    if (path == '/contact' || path.startsWith('/contact/')) {
-      return TopBarPage.contact;
-    }
-
-    return null;
-  }
-
-  // ================================================
   // ROUTE DETECTION
   // ================================================
 
@@ -60,10 +40,30 @@ class _MainLayoutShellState extends State<MainLayoutShell> {
   }
 
   // ================================================
+  // NAVIGATION
+  // ================================================
+
+  void _navigateTo(NavigationItem item) {
+    final currentPath = GoRouterState.of(context).uri.path;
+
+    if (currentPath == item.route) {
+      if (item == NavigationItem.home) {
+        HomeScrollController.scrollToTop();
+      }
+
+      return;
+    }
+
+    context.go(item.route);
+  }
+
+  // ================================================
   // SCROLL DETECTION
   // ================================================
 
-  bool _onScrollNotification(ScrollNotification notification) {
+  bool _onScrollNotification(
+    ScrollNotification notification,
+  ) {
     if (notification.depth != 0 || notification.metrics.axis != Axis.vertical) {
       return false;
     }
@@ -86,28 +86,13 @@ class _MainLayoutShellState extends State<MainLayoutShell> {
   @override
   Widget build(BuildContext context) {
     final path = GoRouterState.of(context).uri.path;
-    final activePage = _getActivePage(path);
+    final activePage = NavigationItem.fromPath(path);
 
     return Scaffold(
       appBar: TopBar(
-        title: 'RAMAJANA SKOPLJAK',
-        isEnglish: true,
-        isDropdownVisible: false,
         activePage: activePage,
         isScrolled: _isScrolled,
-        onHomePressed: () {
-          if (path == '/') {
-            HomeScrollController.scrollToTop();
-          } else {
-            context.go('/');
-          }
-        },
-        onProjectPressed: () {
-          context.go('/projects');
-        },
-        onContactPressed: () {
-          context.go('/contact');
-        },
+        onNavigate: _navigateTo,
       ),
       body: NotificationListener<ScrollNotification>(
         onNotification: _onScrollNotification,

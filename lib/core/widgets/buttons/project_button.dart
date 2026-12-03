@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ramajana05/core/theme/app_text_styles.dart';
 
 class ProjectButton extends StatefulWidget {
   final String text;
@@ -72,11 +73,8 @@ class _ProjectCtaButtonState extends State<ProjectButton> {
                   const SizedBox(width: 10),
                   Text(
                     widget.text,
-                    style: TextStyle(
+                    style: AppTextStyles.labelLarge(context).copyWith(
                       color: foregroundColor,
-                      fontSize: 13,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: .7,
                     ),
                   ),
                 ],

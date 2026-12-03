@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ramajana05/core/theme/app_text_styles.dart';
 
 class SectionHeaderText extends StatelessWidget {
   final String text;
@@ -38,12 +39,7 @@ class SectionHeaderText extends StatelessWidget {
               const SizedBox(width: 12),
               Text(
                 label!.toUpperCase(),
-                style: TextStyle(
-                  color: colors.onSurface.withValues(alpha: 0.45),
-                  fontSize: 10,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 2.2,
-                ),
+                style: AppTextStyles.labelSmall(context),
               ),
             ],
           ),
@@ -53,11 +49,9 @@ class SectionHeaderText extends StatelessWidget {
         // Main heading
         Text(
           text,
-          style: TextStyle(
-            color: colors.onSurface,
+          style: AppTextStyles.displayLarge(context).copyWith(
             fontSize: fontSize,
             height: 1.05,
-            fontWeight: FontWeight.w700,
             letterSpacing: -0.8,
           ),
         ),

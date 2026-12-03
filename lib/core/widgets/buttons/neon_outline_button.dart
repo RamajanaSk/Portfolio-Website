@@ -92,7 +92,7 @@ class _NeonOutlineButtonState extends State<NeonOutlineButton> {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       softWrap: false,
-                      style: AppTextStyles.buttonoutlined(context),
+                      style: AppTextStyles.labelLarge(context),
                     ),
                     SizedBox(width: 10 * s),
                     AnimatedSlide(

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ramajana05/core/theme/app_text_styles.dart';
 
 class TechCategory extends StatelessWidget {
   final String title;
@@ -19,11 +20,8 @@ class TechCategory extends StatelessWidget {
       children: [
         Text(
           title,
-          style: TextStyle(
-            fontSize: 14,
-            letterSpacing: 2,
-            color: textColor.withOpacity(0.6),
-            fontWeight: FontWeight.w600,
+          style: AppTextStyles.labelLarge(context).copyWith(
+            color: textColor.withValues(alpha: 0.6),
           ),
         ),
         const SizedBox(height: 12),
@@ -41,9 +39,8 @@ class TechCategory extends StatelessWidget {
               ),
               child: Text(
                 item,
-                style: TextStyle(
+                style: AppTextStyles.bodySmall(context).copyWith(
                   color: textColor,
-                  fontSize: 14,
                 ),
               ),
             );

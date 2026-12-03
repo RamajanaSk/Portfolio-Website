@@ -7,6 +7,7 @@ class FeaturedProjectsList extends StatelessWidget {
   final ValueChanged<Project> onProjectTap;
 
   const FeaturedProjectsList({
+    super.key,
     required this.projects,
     required this.onProjectTap,
   });

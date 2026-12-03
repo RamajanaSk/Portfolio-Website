@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ramajana05/core/theme/app_text_styles.dart';
 import 'package:ramajana05/data/models/project.dart';
 
 class ProjectInfoBox extends StatelessWidget {
@@ -52,11 +53,8 @@ class ProjectInfoBox extends StatelessWidget {
                   project.typ.name.toUpperCase(),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
+                  style: AppTextStyles.labelSmall(context).copyWith(
                     color: colorScheme.primary,
-                    fontSize: 11,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 1.5,
                   ),
                 ),
               ),
@@ -115,11 +113,9 @@ class _TechnologyChip extends StatelessWidget {
       ),
       child: Text(
         technology,
-        style: TextStyle(
-          color: colorScheme.onSurface.withValues(alpha: .70),
-          fontSize: 11,
-          fontWeight: FontWeight.w500,
-          letterSpacing: .2,
+        style: AppTextStyles.labelSmall(context).copyWith(
+          color: colorScheme.onSurface.withValues(alpha: 0.7),
+          letterSpacing: 0.5,
         ),
       ),
     );

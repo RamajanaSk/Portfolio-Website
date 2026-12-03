@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ramajana05/core/theme/app_text_styles.dart';
 import 'package:ramajana05/data/models/project.dart';
 
 class CompactFeaturedProjectCard extends StatelessWidget {
@@ -136,9 +137,8 @@ class CompactFeaturedProjectCard extends StatelessWidget {
             const SizedBox(width: 10),
             Text(
               '${project.startDate.year}',
-              style: TextStyle(
+              style: AppTextStyles.bodySmall(context).copyWith(
                 color: foreground.withValues(alpha: 0.5),
-                fontSize: 11,
               ),
             ),
           ],
@@ -148,12 +148,8 @@ class CompactFeaturedProjectCard extends StatelessWidget {
           project.name.toUpperCase(),
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
-          style: TextStyle(
+          style: AppTextStyles.titleLarge(context).copyWith(
             color: foreground,
-            fontSize: 19,
-            fontWeight: FontWeight.w800,
-            height: 1.2,
-            letterSpacing: -0.4,
           ),
         ),
         const SizedBox(height: 8),
@@ -161,10 +157,8 @@ class CompactFeaturedProjectCard extends StatelessWidget {
           project.catchPhrase,
           maxLines: 3,
           overflow: TextOverflow.ellipsis,
-          style: TextStyle(
+          style: AppTextStyles.bodySmall(context).copyWith(
             color: foreground.withValues(alpha: 0.6),
-            fontSize: 13,
-            height: 1.5,
           ),
         ),
         const SizedBox(height: 12),

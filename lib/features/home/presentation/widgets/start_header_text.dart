@@ -178,15 +178,7 @@ class _StartHeaderTextState extends State<StartHeaderText>
                   ),
                   child: Text(
                     context.l10n.heroSubDescription,
-                    style: AppTextStyles.description(context).copyWith(
-                      fontSize: isMobile ? 15 : 17,
-                      fontWeight: FontWeight.w400,
-                      letterSpacing: 0,
-                      height: 1.6,
-                      color: colors.onSurface.withValues(
-                        alpha: 0.65,
-                      ),
-                    ),
+                    style: AppTextStyles.bodyMedium(context).copyWith(),
                   ),
                 ),
               ),
@@ -252,14 +244,10 @@ class _StartHeaderTextState extends State<StartHeaderText>
     double fontSize, {
     bool showAccent = false,
   }) {
-    final colors = Theme.of(context).colorScheme;
-
-    final style = AppTextStyles.name(context).copyWith(
+    final style = AppTextStyles.displayLarge(context).copyWith(
       fontSize: fontSize,
-      fontWeight: FontWeight.w700,
       letterSpacing: -fontSize * 0.04,
       height: 1.05,
-      color: colors.onSurface,
     );
 
     return SizedBox(
@@ -352,10 +340,7 @@ class _StartHeaderTextState extends State<StartHeaderText>
                   child: AnimatedDefaultTextStyle(
                     duration: duration,
                     curve: Curves.easeOutCubic,
-                    style: TextStyle(
-                      fontSize: isMobile ? 21 : 30,
-                      fontWeight: FontWeight.w500,
-                      letterSpacing: -0.5,
+                    style: AppTextStyles.headlineMedium(context).copyWith(
                       color: nameColor,
                     ),
                     child: const Text(
@@ -417,15 +402,8 @@ class _StartHeaderTextState extends State<StartHeaderText>
 
             AnimatedDefaultTextStyle(
               duration: duration,
-              style: TextStyle(
-                fontSize: 11,
-                fontWeight: FontWeight.w400,
-                letterSpacing: 0.5,
-                color: active
-                    ? colors.onSurface
-                    : colors.onSurface.withValues(
-                        alpha: 0.55,
-                      ),
+              style: AppTextStyles.bodySmall(context).copyWith(
+                color: active ? colors.onSurface : colors.onSurfaceVariant,
               ),
               child: const Text(
                 'Discover the person behind the code',
@@ -470,15 +448,11 @@ class _StartHeaderTextState extends State<StartHeaderText>
             minimumSize: const Size(0, 48),
             padding: const EdgeInsets.symmetric(
               horizontal: 24,
-              vertical: 14,
+              vertical: 16,
             ),
-            textStyle: const TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-              letterSpacing: 0.1,
-            ),
+            textStyle: AppTextStyles.labelLarge(context),
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(6),
+              borderRadius: BorderRadius.circular(8),
             ),
           ),
         ),
@@ -503,14 +477,11 @@ class _StartHeaderTextState extends State<StartHeaderText>
             minimumSize: const Size(0, 48),
             padding: const EdgeInsets.symmetric(
               horizontal: 16,
-              vertical: 14,
+              vertical: 16,
             ),
-            textStyle: const TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w500,
-            ),
+            textStyle: AppTextStyles.labelLarge(context),
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(6),
+              borderRadius: BorderRadius.circular(8),
             ),
           ),
         ),

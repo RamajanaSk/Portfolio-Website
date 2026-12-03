@@ -22,36 +22,39 @@ class ProjectInfoCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          context.l10n.technologiesPlatform,
-          style: AppTextStyles.projectoverviewtopic(context),
+          l10n.technologiesPlatform,
+          style: AppTextStyles.headlineSmall(context),
         ),
         const SizedBox(height: 16),
         _buildRow(
           context,
-          context.l10n.description,
+          l10n.description,
           description,
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 16),
         _buildRow(
           context,
-          context.l10n.roleAndContribution,
+          l10n.roleAndContribution,
           role,
         ),
-        const SizedBox(height: 12),
-        if (outcome.isNotEmpty)
+        if (outcome.isNotEmpty) ...[
+          const SizedBox(height: 16),
           _buildRow(
             context,
-            context.l10n.outcome,
+            l10n.outcome,
             outcome,
           ),
-        if (outcome.isNotEmpty) const SizedBox(height: 12),
+        ],
+        const SizedBox(height: 16),
         _buildRow(
           context,
-          context.l10n.timePeriod,
+          l10n.timePeriod,
           _formatDateRange(startDate, endDate),
         ),
       ],
@@ -63,30 +66,29 @@ class ProjectInfoCard extends StatelessWidget {
     String title,
     String value,
   ) {
-    return RichText(
-      text: TextSpan(
-        style: AppTextStyles.description(context),
+    final colors = Theme.of(context).colorScheme;
+
+    return Text.rich(
+      TextSpan(
         children: [
           TextSpan(
-            text: "$title ",
-            style: AppTextStyles.description(context).copyWith(
-              fontWeight: FontWeight.bold,
+            text: '$title ',
+            style: TextStyle(
+              fontWeight: FontWeight.w600,
+              color: colors.onSurface,
             ),
           ),
-          TextSpan(
-            text: value,
-            style: AppTextStyles.description(context),
-          ),
+          TextSpan(text: value),
         ],
       ),
+      style: AppTextStyles.bodySmall(context),
     );
   }
 
   String _formatDateRange(DateTime start, DateTime? end) {
-    if (end == null) {
-      return "${start.month}/${start.year} - NOW";
-    }
+    final startLabel = '${start.month}/${start.year}';
+    final endLabel = end == null ? 'NOW' : '${end.month}/${end.year}';
 
-    return "${start.month}/${start.year} - ${end.month}/${end.year}";
+    return '$startLabel – $endLabel';
   }
 }

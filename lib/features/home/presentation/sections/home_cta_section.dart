@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:ramajana05/core/extensions/localization_extension.dart';
+import 'package:ramajana05/core/theme/app_text_styles.dart';
 
 class HomeCTASection extends StatefulWidget {
   const HomeCTASection({super.key});
@@ -192,14 +193,9 @@ class _HomeCTASectionState extends State<HomeCTASection> {
                         child: Text(
                           context.l10n.haveAnIdea.toUpperCase(),
                           textAlign: TextAlign.center,
-                          style: TextStyle(
-                            color: colorScheme.onSurface.withValues(
-                              alpha: 0.65,
-                            ),
-                            fontSize: mobile ? 12 : 14,
-                            fontWeight: FontWeight.w800,
-                            letterSpacing: 2.5,
-                            height: 1.5,
+                          style: AppTextStyles.labelSmall(context).copyWith(
+                            color:
+                                colorScheme.onSurface.withValues(alpha: 0.65),
                           ),
                         ),
                       ),
@@ -263,12 +259,8 @@ class _HomeCTASectionState extends State<HomeCTASection> {
                       child: Text(
                         context.l10n.haveAProjectIdea,
                         textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: colorScheme.onSurface.withValues(
-                            alpha: 0.7,
-                          ),
-                          fontSize: mobile ? 16 : 20,
-                          height: 1.75,
+                        style: AppTextStyles.bodyLarge(context).copyWith(
+                          color: colorScheme.onSurface.withValues(alpha: 0.7),
                         ),
                       ),
                     ),

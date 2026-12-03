@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ramajana05/core/theme/app_text_styles.dart';
 
 class GamesCategoryScreen extends StatelessWidget {
   final List<Map<String, dynamic>> unityProjects = [
@@ -84,8 +85,7 @@ class GamesCategoryScreen extends StatelessWidget {
                         Expanded(
                           child: Text(
                             unityProjects[index]['title'],
-                            style: TextStyle(
-                                fontWeight: FontWeight.bold, fontSize: 16),
+                            style: AppTextStyles.titleMedium(context),
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),
@@ -99,12 +99,15 @@ class GamesCategoryScreen extends StatelessWidget {
                     ),
                   ),
                   Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 4,
+                    ),
                     child: Text(
                       unityProjects[index]['description'],
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontSize: 14),
+                      style: AppTextStyles.bodySmall(context),
                     ),
                   ),
                 ],

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ramajana05/core/theme/app_spacing.dart';
 import 'package:ramajana05/core/theme/app_text_styles.dart';
 
 class TopBarMobileButton extends StatelessWidget {
@@ -38,15 +39,12 @@ class TopBarMobileButton extends StatelessWidget {
                   size: 18,
                   color: colorScheme.primary,
                 ),
-                const SizedBox(width: 14),
+                AppSpacing.hMD,
               ],
               Expanded(
                 child: Text(
                   text,
-                  style: AppTextStyles.topBarTextButton(context).copyWith(
-                    fontWeight: FontWeight.w600,
-                    letterSpacing: .8,
-                  ),
+                  style: AppTextStyles.labelLarge(context).copyWith(),
                 ),
               ),
               Icon(

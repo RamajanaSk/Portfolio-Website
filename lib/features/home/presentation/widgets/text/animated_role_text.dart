@@ -13,8 +13,6 @@ class AnimatedRoleText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = AppTextStyles.role(context);
-
     return FittedBox(
       fit: BoxFit.scaleDown,
       alignment: Alignment.centerLeft,
@@ -23,8 +21,9 @@ class AnimatedRoleText extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Text(
-            context.l10n.name.toUpperCase() + context.l10n.surname.toUpperCase(),
-            style: style,
+            context.l10n.name.toUpperCase() +
+                context.l10n.surname.toUpperCase(),
+            style: AppTextStyles.headlineMedium(context),
           ),
           const SizedBox(width: 20),
           AnimatedSwitcher(
@@ -66,7 +65,7 @@ class AnimatedRoleText extends StatelessWidget {
             child: showCreative
                 ? GlitchText(
                     key: const ValueKey('creative'),
-                    style: style,
+                    style: AppTextStyles.headlineMedium(context),
                     text: '', //Creative
                   )
                 : const SizedBox(

@@ -25,27 +25,13 @@ class ProjectCtaContent extends StatelessWidget {
 
     final verticalPadding = AppResponsive.fluidValue(
       context,
-      min: 65,
-      max: 90,
+      min: 64,
+      max: 96,
     );
 
-    final labelSpacing = AppResponsive.fluidValue(
-      context,
-      min: 26,
-      max: 32,
-    );
+    final titleStyle = AppTextStyles.displayMedium(context);
 
-    final descriptionSpacing = AppResponsive.fluidValue(
-      context,
-      min: 20,
-      max: 24,
-    );
-
-    final buttonSpacing = AppResponsive.fluidValue(
-      context,
-      min: 32,
-      max: 40,
-    );
+    final hasActions = onDemoPressed != null || onGithubPressed != null;
 
     return Padding(
       padding: EdgeInsets.symmetric(
@@ -59,37 +45,40 @@ class ProjectCtaContent extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               _SectionLabel(accent: accent),
-              SizedBox(height: labelSpacing),
+              const SizedBox(height: 32),
               Text(
                 'Don\'t just read about it.',
                 textAlign: TextAlign.center,
-                style: AppTextStyles.projectCtaTitle(context),
+                style: titleStyle,
               ),
               const SizedBox(height: 8),
               Text(
                 'Experience it.',
                 textAlign: TextAlign.center,
-                style: AppTextStyles.projectCtaAccentTitle(
-                  context,
+                style: titleStyle.copyWith(
                   color: accent,
                 ),
               ),
-              SizedBox(height: descriptionSpacing),
+              const SizedBox(height: 24),
               ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 570),
+                constraints: const BoxConstraints(
+                  maxWidth: 570,
+                ),
                 child: Text(
                   'Explore the code, try the project yourself, '
                   'or take a closer look at how it was built.',
                   textAlign: TextAlign.center,
-                  style: AppTextStyles.projectCtaDescription(context),
+                  style: AppTextStyles.bodyMedium(context),
                 ),
               ),
-              SizedBox(height: buttonSpacing),
-              _ProjectCtaActions(
-                accent: accent,
-                onDemoPressed: onDemoPressed,
-                onGithubPressed: onGithubPressed,
-              ),
+              if (hasActions) ...[
+                const SizedBox(height: 40),
+                _ProjectCtaActions(
+                  accent: accent,
+                  onDemoPressed: onDemoPressed,
+                  onGithubPressed: onGithubPressed,
+                ),
+              ],
             ],
           ),
         ),
@@ -107,40 +96,28 @@ class _SectionLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final lineWidth = AppResponsive.fluidValue(
-      context,
-      min: 18,
-      max: 24,
-    );
-
-    final spacing = AppResponsive.fluidValue(
-      context,
-      min: 8,
-      max: 12,
-    );
-
-    Widget line() {
-      return Container(
-        width: lineWidth,
+    final line = SizedBox(
+      width: 24,
+      child: Divider(
         height: 1,
+        thickness: 1,
         color: accent,
-      );
-    }
+      ),
+    );
 
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        line(),
-        SizedBox(width: spacing),
+        line,
+        const SizedBox(width: 8),
         Text(
           'TRY IT YOURSELF',
-          style: AppTextStyles.projectCtaLabel(
-            context,
+          style: AppTextStyles.labelSmall(context).copyWith(
             color: accent,
           ),
         ),
-        SizedBox(width: spacing),
-        line(),
+        const SizedBox(width: 8),
+        line,
       ],
     );
   }
@@ -159,17 +136,11 @@ class _ProjectCtaActions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final spacing = AppResponsive.fluidValue(
-      context,
-      min: 10,
-      max: 14,
-    );
-
     return Wrap(
       alignment: WrapAlignment.center,
       crossAxisAlignment: WrapCrossAlignment.center,
-      spacing: spacing,
-      runSpacing: spacing,
+      spacing: 16,
+      runSpacing: 16,
       children: [
         if (onDemoPressed != null)
           ProjectButton(

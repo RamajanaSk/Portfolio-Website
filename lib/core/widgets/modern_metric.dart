@@ -42,15 +42,15 @@ class _ModernMetricState extends State<ModernMetric> {
                 child: Text(
                   widget.value,
                   textAlign: TextAlign.center,
-                  style: AppTextStyles.metricValue(context),
+                  style: AppTextStyles.displayMedium(context),
                 ),
               ),
             ),
-            const SizedBox(height: 18),
+            const SizedBox(height: 16),
             Text(
               widget.title,
               textAlign: TextAlign.center,
-              style: AppTextStyles.metricTitle(context),
+              style: AppTextStyles.titleMedium(context),
             ),
           ],
         ),

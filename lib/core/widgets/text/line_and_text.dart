@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ramajana05/core/theme/app_text_styles.dart';
 import 'package:ramajana05/core/widgets/line/accent_line.dart';
 import 'package:ramajana05/data/models/project.dart';
 import 'package:ramajana05/core/extensions/project_type_extension.dart';
@@ -31,12 +32,7 @@ class LineAndText extends StatelessWidget {
             _buildLabel(),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              color: colorScheme.onSurface.withValues(alpha: 0.58),
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
-              letterSpacing: 1.8,
-            ),
+            style: AppTextStyles.labelSmall(context),
           ),
         ),
       ],

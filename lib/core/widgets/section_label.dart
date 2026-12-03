@@ -15,8 +15,7 @@ class SectionLabel extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       text,
-      style: AppTextStyles.sectionLabel(
-        context,
+      style: AppTextStyles.labelSmall(context).copyWith(
         color: color,
       ),
     );

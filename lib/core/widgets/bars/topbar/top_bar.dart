@@ -1,51 +1,33 @@
 import 'package:flutter/material.dart';
 
+import 'package:ramajana05/core/navigation/navigation_item.dart';
+import 'package:ramajana05/core/theme/app_spacing.dart';
+
 import 'package:ramajana05/core/widgets/bars/topbar/components/animated_brand_logo.dart';
 import 'package:ramajana05/core/widgets/bars/topbar/components/top_bar_background.dart';
 import 'package:ramajana05/core/widgets/bars/topbar/desktop/top_bar_desktop_navigation.dart';
 import 'package:ramajana05/core/widgets/bars/topbar/mobile/top_bar_menu_button.dart';
 import 'package:ramajana05/core/widgets/bars/topbar/mobile/top_bar_mobile_menu.dart';
-import 'package:ramajana05/core/widgets/bars/topbar/models/top_bar_page.dart';
 
 class TopBar extends StatefulWidget implements PreferredSizeWidget {
-  final String title;
-
-  final VoidCallback? onBack;
-  final VoidCallback? onHomePressed;
-  final VoidCallback? onAboutMePressed;
-  final VoidCallback? onProjectPressed;
-  final VoidCallback? onContactPressed;
-
-  final VoidCallback? onGermanPressed;
-  final VoidCallback? onEnglishPressed;
-
-  final bool isDropdownVisible;
-  final bool isEnglish;
+  final ValueChanged<NavigationItem>? onNavigate;
+  final NavigationItem? activePage;
   final bool isScrolled;
 
-  final TopBarPage? activePage;
+  static const double height = 72;
 
   const TopBar({
     super.key,
-    required this.title,
-    this.onBack,
-    this.onHomePressed,
-    this.onAboutMePressed,
-    this.onProjectPressed,
-    this.onContactPressed,
-    this.onGermanPressed,
-    this.onEnglishPressed,
-    required this.isDropdownVisible,
-    required this.isEnglish,
-    this.isScrolled = false,
+    this.onNavigate,
     this.activePage,
+    this.isScrolled = false,
   });
 
   @override
   State<TopBar> createState() => _TopBarState();
 
   @override
-  Size get preferredSize => const Size.fromHeight(72);
+  Size get preferredSize => const Size.fromHeight(height);
 }
 
 class _TopBarState extends State<TopBar> with SingleTickerProviderStateMixin {
@@ -53,11 +35,7 @@ class _TopBarState extends State<TopBar> with SingleTickerProviderStateMixin {
   // CONFIGURATION
   // ================================================
 
-  static const double _height = 72;
   static const double _mobileBreakpoint = 700;
-
-  static const double _mobilePadding = 20;
-  static const double _desktopPadding = 40;
 
   static const _introDuration = Duration(
     milliseconds: 750,
@@ -84,7 +62,11 @@ class _TopBarState extends State<TopBar> with SingleTickerProviderStateMixin {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
 
-      _introController.forward();
+      if (MediaQuery.disableAnimationsOf(context)) {
+        _introController.value = 1;
+      } else {
+        _introController.forward();
+      }
     });
   }
 
@@ -108,18 +90,20 @@ class _TopBarState extends State<TopBar> with SingleTickerProviderStateMixin {
       begin: const Offset(-0.35, 0),
       end: Offset.zero,
     ).animate(
-      CurvedAnimation(
-        parent: _introController,
-        curve: Curves.easeOutCubic,
+      _introController.drive(
+        CurveTween(
+          curve: Curves.easeOutCubic,
+        ),
       ),
     );
 
-    _fadeAnimation = CurvedAnimation(
-      parent: _introController,
-      curve: const Interval(
-        0.1,
-        1,
-        curve: Curves.easeOut,
+    _fadeAnimation = _introController.drive(
+      CurveTween(
+        curve: const Interval(
+          0.1,
+          1,
+          curve: Curves.easeOut,
+        ),
       ),
     );
   }
@@ -131,10 +115,7 @@ class _TopBarState extends State<TopBar> with SingleTickerProviderStateMixin {
   void _openMobileMenu() {
     TopBarMobileMenu.show(
       context,
-      onHomePressed: widget.onHomePressed,
-      onAboutMePressed: widget.onAboutMePressed,
-      onProjectPressed: widget.onProjectPressed,
-      onContactPressed: widget.onContactPressed,
+      onNavigate: widget.onNavigate,
     );
   }
 
@@ -149,9 +130,30 @@ class _TopBarState extends State<TopBar> with SingleTickerProviderStateMixin {
         opacity: _fadeAnimation,
         child: AnimatedBrandLogo(
           isCollapsed: widget.isScrolled,
-          onTap: widget.onHomePressed,
+          onTap: widget.onNavigate == null
+              ? null
+              : () => widget.onNavigate?.call(
+                    NavigationItem.home,
+                  ),
         ),
       ),
+    );
+  }
+
+  // ================================================
+  // NAVIGATION
+  // ================================================
+
+  Widget _buildNavigation(bool isMobile) {
+    if (isMobile) {
+      return TopBarMenuButton(
+        onPressed: _openMobileMenu,
+      );
+    }
+
+    return TopBarDesktopNavigation(
+      activePage: widget.activePage,
+      onNavigate: widget.onNavigate,
     );
   }
 
@@ -169,26 +171,16 @@ class _TopBarState extends State<TopBar> with SingleTickerProviderStateMixin {
       child: SafeArea(
         bottom: false,
         child: SizedBox(
-          height: _height,
+          height: TopBar.height,
           child: Padding(
             padding: EdgeInsets.symmetric(
-              horizontal: isMobile ? _mobilePadding : _desktopPadding,
+              horizontal: isMobile ? AppSpacing.md : AppSpacing.xxl,
             ),
             child: Row(
               children: [
                 _buildBrandLogo(),
                 const Spacer(),
-                if (isMobile)
-                  TopBarMenuButton(
-                    onPressed: _openMobileMenu,
-                  )
-                else
-                  TopBarDesktopNavigation(
-                    activePage: widget.activePage,
-                    onHomePressed: widget.onHomePressed,
-                    onProjectPressed: widget.onProjectPressed,
-                    onContactPressed: widget.onContactPressed,
-                  ),
+                _buildNavigation(isMobile),
               ],
             ),
           ),

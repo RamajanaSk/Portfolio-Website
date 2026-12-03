@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:ramajana05/core/theme/app_text_styles.dart';
 
 import 'package:ramajana05/features/home/data/domain/current_project.dart';
 import 'package:ramajana05/features/home/presentation/widgets/currently/project_activity.dart';
@@ -107,12 +108,8 @@ class CurrentProjectCard extends StatelessWidget {
                           // CATEGORY
                           Text(
                             project.category.toUpperCase(),
-                            style: TextStyle(
+                            style: AppTextStyles.labelSmall(context).copyWith(
                               color: accent,
-                              fontSize: mobile ? 10 : 11,
-                              fontWeight: FontWeight.w800,
-                              letterSpacing: 1.5,
-                              height: 1.5,
                             ),
                           ),
 
@@ -133,12 +130,10 @@ class CurrentProjectCard extends StatelessWidget {
                                   Flexible(
                                     child: Text(
                                       project.title,
-                                      style: TextStyle(
+                                      style:
+                                          AppTextStyles.headlineLarge(context)
+                                              .copyWith(
                                         color: foreground,
-                                        fontSize: mobile ? 25 : 38,
-                                        fontWeight: FontWeight.w900,
-                                        height: 1.15,
-                                        letterSpacing: -0.5,
                                       ),
                                     ),
                                   ),
@@ -177,10 +172,8 @@ class CurrentProjectCard extends StatelessWidget {
                     // DESCRIPTION
                     Text(
                       project.description,
-                      style: TextStyle(
+                      style: AppTextStyles.bodyMedium(context).copyWith(
                         color: foreground.withValues(alpha: 0.7),
-                        fontSize: mobile ? 14 : 17,
-                        height: 1.75,
                       ),
                     ),
 
@@ -241,12 +234,9 @@ class CurrentProjectCard extends StatelessWidget {
                               Expanded(
                                 child: Text(
                                   milestone,
-                                  style: TextStyle(
-                                    color: foreground.withValues(
-                                      alpha: 0.75,
-                                    ),
-                                    fontSize: 13,
-                                    height: 1.6,
+                                  style:
+                                      AppTextStyles.bodySmall(context).copyWith(
+                                    color: foreground.withValues(alpha: 0.75),
                                   ),
                                 ),
                               ),
@@ -276,12 +266,8 @@ class CurrentProjectCard extends StatelessWidget {
                             ),
                           ],
                         ),
-                        style: TextStyle(
-                          color: foreground.withValues(
-                            alpha: 0.65,
-                          ),
-                          fontSize: 13,
-                          height: 1.7,
+                        style: AppTextStyles.bodySmall(context).copyWith(
+                          color: foreground.withValues(alpha: 0.65),
                         ),
                       ),
                     ],
@@ -318,20 +304,15 @@ class _DateLabel extends StatelessWidget {
       children: [
         Text(
           label,
-          style: TextStyle(
+          style: AppTextStyles.labelSmall(context).copyWith(
             color: foreground.withValues(alpha: 0.45),
-            fontSize: 10,
-            fontWeight: FontWeight.w800,
-            letterSpacing: 1.2,
           ),
         ),
         const SizedBox(height: 7),
         Text(
           value,
-          style: TextStyle(
+          style: AppTextStyles.labelLarge(context).copyWith(
             color: foreground.withValues(alpha: 0.85),
-            fontSize: 14,
-            fontWeight: FontWeight.w600,
           ),
         ),
       ],

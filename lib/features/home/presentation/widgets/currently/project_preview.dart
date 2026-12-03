@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ramajana05/core/theme/app_text_styles.dart';
 import 'package:ramajana05/features/home/data/domain/current_project.dart';
 
 class ProjectPreview extends StatelessWidget {
@@ -44,11 +45,8 @@ class ProjectPreview extends StatelessWidget {
               Text(
                 'PROJECT PREVIEW',
                 textAlign: TextAlign.center,
-                style: TextStyle(
+                style: AppTextStyles.labelSmall(context).copyWith(
                   color: foreground.withValues(alpha: 0.5),
-                  fontSize: 9,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 2,
                 ),
               ),
             ],

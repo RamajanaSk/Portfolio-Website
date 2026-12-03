@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ramajana05/core/theme/app_text_styles.dart';
 
 class ActivityHeatmap extends StatelessWidget {
   final List<int>? dailyCommits;
@@ -18,9 +19,8 @@ class ActivityHeatmap extends StatelessWidget {
     if (values == null || values.length != 84) {
       return Text(
         'Activity unavailable',
-        style: TextStyle(
+        style: AppTextStyles.bodySmall(context).copyWith(
           color: foreground.withValues(alpha: 0.35),
-          fontSize: 11,
         ),
       );
     }

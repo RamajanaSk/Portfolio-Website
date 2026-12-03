@@ -87,7 +87,7 @@ class _GradientButtonState extends State<GradientButton> {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         softWrap: false,
-                        style: AppTextStyles.buttonthick(context),
+                        style: AppTextStyles.labelLarge(context),
                       ),
                       SizedBox(width: 10 * s),
                       AnimatedSlide(

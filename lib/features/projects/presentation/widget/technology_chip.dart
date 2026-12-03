@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ramajana05/core/theme/app_text_styles.dart';
 
 class TechnologyChip extends StatelessWidget {
   final String technology;
@@ -39,10 +40,8 @@ class TechnologyChip extends StatelessWidget {
             technology,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(
+            style: AppTextStyles.labelLarge(context).copyWith(
               color: colorScheme.onSurface.withValues(alpha: 0.88),
-              fontSize: 14,
-              fontWeight: FontWeight.w500,
             ),
           ),
         ],

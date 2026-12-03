@@ -113,7 +113,7 @@ class _EyebrowTextState extends State<EyebrowText>
   @override
   Widget build(BuildContext context) {
     final foreground = Theme.of(context).colorScheme.onSurface;
-    final style = AppTextStyles.eyebrowText(context);
+    final style = AppTextStyles.labelSmall(context);
 
     return Semantics(
       label: '${widget.number}, ${widget.text}',

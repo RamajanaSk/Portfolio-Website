@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ramajana05/core/theme/app_text_styles.dart';
 
 class WorkPanel extends StatelessWidget {
   final String number;
@@ -10,6 +11,7 @@ class WorkPanel extends StatelessWidget {
   final double? minHeight;
 
   const WorkPanel({
+    super.key,
     required this.number,
     required this.title,
     required this.subtitle,
@@ -50,6 +52,7 @@ class WorkPanel extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           _buildHeader(
+            context,
             foreground: foreground,
             effectiveAccent: effectiveAccent,
           ),
@@ -66,12 +69,13 @@ class WorkPanel extends StatelessWidget {
     );
   }
 
-  Widget _buildHeader({
+  Widget _buildHeader(
+    BuildContext context, {
     required Color foreground,
     required Color effectiveAccent,
   }) {
     return Padding(
-      padding: const EdgeInsets.all(22),
+      padding: const EdgeInsets.all(24),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -93,13 +97,7 @@ class WorkPanel extends StatelessWidget {
                     ],
                   ),
                   softWrap: true,
-                  style: TextStyle(
-                    color: foreground,
-                    fontSize: 12,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 1.2,
-                    height: 1.6,
-                  ),
+                  style: AppTextStyles.labelLarge(context),
                 ),
               ),
               const SizedBox(width: 12),
@@ -112,14 +110,12 @@ class WorkPanel extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 8),
           Text(
             subtitle,
             softWrap: true,
-            style: TextStyle(
+            style: AppTextStyles.bodySmall(context).copyWith(
               color: foreground.withValues(alpha: 0.55),
-              fontSize: 12,
-              height: 1.7,
             ),
           ),
         ],

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ramajana05/core/theme/app_text_styles.dart';
 
 class FullWidthText extends StatelessWidget {
   final String text;
@@ -10,8 +11,8 @@ class FullWidthText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.sizeOf(context).width;
-    final isMobile = width < 700;
+    final colorScheme = Theme.of(context).colorScheme;
+    final isMobile = MediaQuery.sizeOf(context).width < 700;
 
     return SizedBox(
       width: double.infinity,
@@ -27,25 +28,14 @@ class FullWidthText extends StatelessWidget {
               child: Text(
                 text.toUpperCase(),
                 maxLines: 1,
+                softWrap: false,
                 textAlign: TextAlign.center,
                 overflow: TextOverflow.visible,
-                style: TextStyle(
-                  color: Theme.of(context)
-                      .colorScheme
-                      .onSurface
-                      .withValues(alpha: .025),
+                style: AppTextStyles.decorativeDisplay(context).copyWith(
+                  color: colorScheme.onSurface.withValues(alpha: 0.025),
                   fontSize: isMobile ? 90 : 170,
-                  height: 1,
-                  fontWeight: FontWeight.w900,
                   letterSpacing: isMobile ? -3 : -7,
                 ),
-              ),
-            ),
-          ),
-          Positioned.fill(
-            child: Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: isMobile ? 24 : 80,
               ),
             ),
           ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ramajana05/core/theme/app_text_styles.dart';
 import 'package:ramajana05/features/home/data/domain/current_project.dart';
 
 class ActivityStatusView extends StatelessWidget {
@@ -92,21 +93,15 @@ class ActivityStatusView extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: TextStyle(
+                  style: AppTextStyles.labelSmall(context).copyWith(
                     color: accent,
-                    fontSize: 10,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 1.1,
-                    height: 1.6,
                   ),
                 ),
                 const SizedBox(height: 6),
                 Text(
                   description,
-                  style: TextStyle(
+                  style: AppTextStyles.bodySmall(context).copyWith(
                     color: foreground.withValues(alpha: 0.6),
-                    fontSize: 12,
-                    height: 1.7,
                   ),
                 ),
               ],

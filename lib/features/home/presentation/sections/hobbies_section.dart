@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ramajana05/core/theme/app_text_styles.dart';
 
 import 'package:webview_flutter/webview_flutter.dart';
 
@@ -10,11 +11,12 @@ class HobbiesSection extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('Hobbies',
-              style: TextStyle(
-                  fontSize: 25,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white)),
+          Text(
+            'Hobbies',
+            style: AppTextStyles.headlineSmall(context).copyWith(
+              color: Colors.white,
+            ),
+          ),
           const SizedBox(height: 10),
           HobbyCard(hobbyName: 'Drawing', hobbyIcon: Icons.brush),
           const SizedBox(height: 10),
@@ -38,8 +40,13 @@ class HobbyCard extends StatelessWidget {
     return Row(
       children: [
         Icon(hobbyIcon, size: 40, color: Colors.white70),
-        SizedBox(width: 20),
-        Text(hobbyName, style: TextStyle(fontSize: 18, color: Colors.white)),
+        const SizedBox(width: 20),
+        Text(
+          hobbyName,
+          style: AppTextStyles.bodyLarge(context).copyWith(
+            color: Colors.white,
+          ),
+        ),
       ],
     );
   }
@@ -80,8 +87,10 @@ class _TwitchStreamCardState extends State<TwitchStreamCard> {
               },
             ),
           ),
-          Text('Watch live on Twitch!',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+          Text(
+            'Watch live on Twitch!',
+            style: AppTextStyles.titleLarge(context),
+          ),
         ],
       ),
     );

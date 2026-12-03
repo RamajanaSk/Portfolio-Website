@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ramajana05/core/theme/app_text_styles.dart';
 
 class InfoCard extends StatefulWidget {
   final String title;
@@ -66,20 +67,15 @@ class _InfoCardState extends State<InfoCard> {
                 children: [
                   Text(
                     widget.title.toUpperCase(),
-                    style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 1.2,
+                    style: AppTextStyles.titleLarge(context).copyWith(
                       color: color,
                     ),
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 16),
                   Text(
                     widget.description,
-                    style: TextStyle(
-                      fontSize: 15,
-                      height: 1.6,
-                      color: color.withOpacity(0.7),
+                    style: AppTextStyles.bodyMedium(context).copyWith(
+                      color: color.withValues(alpha: 0.7),
                     ),
                   ),
                 ],
